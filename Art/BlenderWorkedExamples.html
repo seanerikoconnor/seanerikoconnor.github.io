@@ -3193,15 +3193,12 @@
 
                                 <p>
                                     In the <em class="hotkey">Outliner Panel</em> you'll see the wig has a new Hair Curves object.
-                                    You might as well rename them from <i>Curves</i> to <i>Hair</i>
+
+                                    <img class="centeredsmaller" alt="new hair curve child object" src="Images/EmptyHairCurveAndModifier.jpg">
                                 </p>
 
                                 <p>
-                                    There's also a Surface Deform modifier for the Curves object.
-
-                                    <img class="centeredsmaller" alt="new hair curve child object" src="Images/EmptyHairCurveAndModifier.jpg">
-
-                                    <strong>You must do this exact sequence to see the hair sculpting controls, rather the default 
+                                    <strong>You must do this exact sequence to see the hair sculpting controls in the 3D window, rather the default 
                                             sculpting controls</strong>
                                     <ol>
                                         <li>Go into <em class="hotkey">Object Mode</em></li>
@@ -3216,63 +3213,62 @@
                                 </p>
 
                                 <p>
-                                    Select the <em class="hotkey">density brush</em>,
-                                    set <em class="hotkey">Distance Minimum</em> (the distance between hair roots) to 0.1m, set
-                                    <em class="hotkey">Curve Shape &#10148; Length</em> to 5m
-                                    and number of control
-                                    <em class="hotkey">Points</em> to 15 to get maximium smoothness in the curves, and
-                                    falloff to <em class="hotkey">Projected</em>.
+                                    In sculpt mode, select the brush type <em class="hotkey">density brush</em>.
+                                    Unselect interpolate in <em class="hotkey">Curve Shape</em>, set <em class="hotkey">Length</em> very long to 5m, 
+                                    set <em class="hotkey">radius</em> to the size of a real human hair, 0.5mm,
+                                    set <em class="hotkey">Points</em> to 15 to get maximium smoothness in the curves.
+                                    Set <em class="hotkey">Distance Minimum</em> (the distance between hair roots) to 1cm.
+                                    Set falloff to <em class="hotkey">Sphere</em> to make combing hair more smooth.
+                                
+                                    I assume you have generated your model symmetric to the x-axis; so enable <em class="hotkey">x-symmetry</em> you add hair.
+
+                                    Before you comb the hair, enable the <em class="hotkey">sculpt collision</em> option and set to 5mm.
+                                    This prevents the hair from going through the wig (but the hair can still penetrate other objects such as the body).  
+
+                                    You can now paint with the density brush on the model.  Use the <em class="hotkey">F</em> key to change the brush size.
+                                    A quick brush across the wig adds thin long hairs.
 
                                     <img class="centered" alt="new hair curve brush settings" src="Images/HairBrushSettings.jpg">
                                 </p>
 
                                 <p>
-                                    You can now paint with the density brush on the model.  Use the  <em class="hotkey">F</em> key to change the brush size.
-                                    I assume you have generated your model symmetric to the x-axis, so you can turn on x-symmetry when you add hair.
-
-                                    <img alt="" src="Images/ToggleXSymmetry.jpg" width=300 height=100>
-
-                                    A quick brush across the wig shows really thick hairs!
-
-                                    <img class="centeredsmaller" alt="add hair to wig using x symmetry" src="Images/AddHairToWigUsingXSymmetry.jpg">
-
                                     This is the default hair profile which we have to change.
-                                    From the <em class="hotkey">Asset Browser</em> select the <em class="hotkey">Hair Curve Proile</em>
+                                    From the <em class="hotkey">Asset Browser</em> select the <em class="hotkey">Hair Curve Profile</em>
                                     asset in <em class="hotkey">Write</em> and drag and drop onto the selected hair.
-                                    Adjust the hair thickness.  I set the hair root to <em>0.5mm</em>
-                                </p>
 
-                                <p>
                                     <img class="centeredsmaller" alt="hair profile" src="Images/HairCurveProfile.jpg">
                                 </p>
 
                                 <p>
-                                    Before you comb the hair, enable the sculpt collision option.
+                                    Adjust the hair thickness.  I set the hair root to <em>0.5mm</em>
 
-                                    <img alt="" src="Images/HairSculptCollisionToggle.jpg" width=250 height=100>
+                                    <img class="centeredsmaller" alt="X" src="Images/HairProfileSettings.jpg">
+                                </p>
 
-                                    This prevents the hair from going through the wig (but the hair can still penetrate other objects
-                                    such as the body).  Then comb the hair with the  <em class="hotkey">Comb Brush</em>
+                                <p>
+                                    Comb the hair with the <em class="hotkey">Comb Brush</em> but zoom out or you won't be able to grab the hairs.
 
                                     <img class="centeredsmaller" alt="comb the hair" src="Images/CombTheHair.jpg">
                                 </p>
 
                                 <p>
-                                    Select the <em class="hotkey">Density</em> brush again,
-                                    enable <em class="hotkey">Curve Shape &#10148; toggle Length, Shape </em>
+                                To cut the hair, select the hair cutting brush
+                                <em class="hotkey">All &#10148; Brushes &#10148; Curve Sculpt &#10148; Deform &#10148; Cut</em>
+                                Note you can put the default comb brush back by selecting it
 
-                                    <img alt="" src="Images/HairLengthShape.jpg" width=300 height=150>
-                                    This will add new hair based on the existing hair curves orientation and shape.
-                                </p>
+                                <img class="centeredsmaller" alt="X" src="Images/HairCutBrush.jpg">
 
-                                <p>
-                                    <img class="centeredsmaller" alt="new hair copies old hair" src="Images/NewHairCopyingOldHair.jpg">
+                                Use the circle to cut the hair,
+
+                                <img class="centeredsmaller" alt="X" src="Images/HairCut.jpg">
                                 </p>
 
                                 <p>
                                     You can select any hair curves using the <em class="hotkey">Paint Selection</em> brush,
-                                    then switch to the  <em class="hotkey">Puff</em> brush so the forehead hairs don't lie so flat.
+                                    then switch to the <em class="hotkey">Puff</em> brush so the forehead hairs don't lie so flat.
                                     Selected hairs are white and all other hairs are black.
+
+                                    <img class="centeredsmaller" alt="new hair copies old hair" src="Images/NewHairCopyingOldHair.jpg">
                                 </p>
 
                                 <p>
@@ -4470,7 +4466,7 @@
                     Copyright &copy; 1986-2026 by Sean Erik O'Connor.
                     All Rights Reserved.
                     &nbsp;&nbsp;&nbsp;
-                    last updated 30 Nov 26.
+                    last updated 01 Dec 26.
                 </p>
             </footer>
         </div> <!-- wrapper -->
