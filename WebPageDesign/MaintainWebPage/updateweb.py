@@ -39,7 +39,7 @@
 #
 # LEGAL
 #
-#     updateweb.py Version 7.4 - A Python utility program which maintains my web site.
+#     updateweb.py Version 7.5 - A Python utility program which maintains my web site.
 #     Copyright (C) 2007-2026 by Sean Erik O'Connor.  All Rights Reserved.
 #
 #     This program is free software: you can redistribute it and/or modify
@@ -1514,7 +1514,7 @@ class LocalWebSite(WebSite):
 #   Subclass which knows about the remote web site.
 # ----------------------------------------------------------------------------
 
-class RemoteWebSite(WebSite):
+class RemoteFTPWebSite(WebSite):
     """Walk the remote web directory on a web server down from the root.
        Use FTP commands:
            https://en.wikipedia.org/wiki/List_of_FTP_commands
@@ -1587,7 +1587,7 @@ class RemoteWebSite(WebSite):
 
         try:
             # ftp listing from current dir.
-            logging.debug(f"RemoteWebSite.one_level_down():  \tftp cwd: {d:s}")
+            logging.debug(f"RemoteFTPWebSite.one_level_down():  \tftp cwd: {d:s}")
             self.ftp.cwd(d)
             dir_list = []
 
@@ -1601,31 +1601,31 @@ class RemoteWebSite(WebSite):
             raise UpdateWebException("Problem accessing remote web site.  See the log file for details.  Aborting... ") from detail
 
         for line in dir_list:
-            logging.debug(f"RemoteWebSite.one_level_down():  \tftp LIST: {line:s}")
+            logging.debug(f"RemoteFTPWebSite.one_level_down():  \tftp LIST: {line:s}")
 
             # Line should at least have the minimum FTP information.
             if len(line) >= self.user_settings.MIN_FTP_LINE_LENGTH:
                 # Parse the FTP LIST and put the pieces into file_info.
                 file_info = self.parse_ftp_list(line)
-                logging.debug(f"RemoteWebSite.one_level_down():  \tftp parsed file information: {file_info[self.user_settings.FILE_NAME]:s}")
+                logging.debug(f"RemoteFTPWebSite.one_level_down():  \tftp parsed file information: {file_info[self.user_settings.FILE_NAME]:s}")
 
                 # Skip over the UNIX hidden files for current and parent directories . and ..  Also skip over any NULL file names.
                 if file_info[self.user_settings.FILE_NAME] == "" or file_info[self.user_settings.FILE_NAME] == "." or file_info[self.user_settings.FILE_NAME] == "..":
-                    logging.debug(f"RemoteWebSite.one_level_down():  \tftp skipping the file name: {file_info[self.user_settings.FILE_NAME]:s}")
+                    logging.debug(f"RemoteFTPWebSite.one_level_down():  \tftp skipping the file name: {file_info[self.user_settings.FILE_NAME]:s}")
                     pass
                 # For a directory, prefix the full path prefix from the root to the directory name and add to the directory list.
                 elif file_info[self.user_settings.FILE_TYPE] == FileType.DIRECTORY:
                     dirname = self.append_root_dir( d, file_info[self.user_settings.FILE_NAME])
-                    logging.debug(f"RemoteWebSite.one_level_down():  \tftp dir (full path): {dirname:s}")
+                    logging.debug(f"RemoteFTPWebSite.one_level_down():  \tftp dir (full path): {dirname:s}")
                     directories.append(dirname)
                 # For a file:  Add the full path prefix from the root to the file name.
                 else:
                     file_info[self.user_settings.FILE_NAME] = self.append_root_dir( d, file_info[self.user_settings.FILE_NAME])
-                    logging.debug(f"RemoteWebSite.one_level_down():  \tftp file (full path):\
+                    logging.debug(f"RemoteFTPWebSite.one_level_down():  \tftp file (full path):\
                         {file_info[self.user_settings.FILE_NAME]:s}")
                     files.append(file_info)
             else:
-                logging.error(f"RemoteWebSite.one_level_down():  \tFTP LIST line is too short:  {line:s}")
+                logging.error(f"RemoteFTPWebSite.one_level_down():  \tFTP LIST line is too short:  {line:s}")
 
         directories.sort()
         files.sort()
@@ -2355,7 +2355,7 @@ def main(raw_args=None):
             return
 
         # ---------------------------------------------------------------------
-        #  Scan the remote hosted web site.
+        #  Scan the remote hosted web site using FTP.
         # ---------------------------------------------------------------------
 
         print("Scanning remote web site...  ", end='', flush=True)
@@ -2363,7 +2363,7 @@ def main(raw_args=None):
 
         # Pick which website to update.
         logging.debug("Connecting to primary remote site.")
-        remote = RemoteWebSite(user_settings)
+        remote = RemoteFTPWebSite(user_settings)
         remote.scan()
         remote.finish()
 
