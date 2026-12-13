@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-US">  <!-- Set language of this page to USA English. -->
+
+<!-- ===================================================================
+|
+| NAME
+| 
+|     CRC.html
+|
+| DESCRIPTION
+|
+|     This is the CRC code web page.
+|     It is a hand-crafted HTML 5 W3C validated document.
+|
+| AUTHOR
+|
+|    Sean Erik O'Connor
+|
+=================================================================== -->
+
+    <head>
+        <!-- This page uses Unicode characters. -->
+        <meta charset="utf-8">
+
+        <!-- Set viewport to actual device width.  Any other settings makes the web page initially appear zoomed-in on mobile devices. -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- Titles appear in the web browser and the browser's bookmarks. -->
+       <title>Generating and Checking Cyclic Redundancy Check (CRC) Codes.</title>
+
+        <!-- Search engines will show this description below the title. -->
+       <meta name="description" 
+             content="Free software for CRC code generation and checking and an explanation of the theory." />
+
+       <meta name="author" content="Sean Erik O'Connor">
+
+       <!-- Cascading style sheet for this document. -->
+       <link rel="StyleSheet" href="../../../StyleSheet.css" type="text/css" /> 
+
+        <!-- Favicons are 32x32 or 16x16, 8 or 24 bit PNG Images which show up left of the web page title in a browser.  -->
+        <link rel="icon" type="image/png" href="../../../Images/favicon.png" />
+    </head>
+    
+    <body>
+        <!-- This wraps the whole body in a CSS grid. -->
+        <div class="wrapper titlePage">
+
+            <header class="title">
+                    <h1>GENERATING AND CHECKING CRC CODES</h1>
+                <hr>
+            </header>
+
+            <!-- A decorative border at the left side of the page. -->
+            <aside class=border>
+                  <img class="border" src="../../../Images/sinXYPlot.png" alt="Sin( x y ) Image Border." />
+            </aside>
+            
+            <header class="navigation">
+                <a href="../../../index.html">
+                    <img src="../../../Images/home.png" alt="Home Page Button." width="32" height="32" >
+                     <em>Home</em>
+                 </a>
+
+                 <a href="../../../Mathematics/mathematicalSoftware.html">
+                     <img src="../../../Images/compactDisk.png" alt="Mathematical Software Button." width="32" height="32" >
+                      <em>Mathematical Software</em>
+                 </a>
+
+                 <a href="../../../Art/Art.html">
+                     <img src="../../../Images/sampleArtLowRes.png" alt="Art Button." width="32" height="32" >
+                      <em>Fine Arts</em>
+                 </a>
+
+                 <a href="../../../WebPageDesign/webPageDesign.html">
+                     <img src="../../../Images/webPage.png" alt="Web Design Button." width="32" height="32" >
+                      <em>Web Page Design</em>
+                 </a>
+
+                 <a href="../../../Electronics/Electronics.html">
+                     <img src="../../../Images/sparkCoil.png" alt="Hobby Electronics Button." width="32" height="32" >
+                      <em>Hobby Electronics</em>
+                 </a>
+
+                 <a href="../../../ReadingList/readingList.html">
+                      <img src="../../../Images/terraApollo17NASALowRes.png"
+                           alt="Reading List Button."
+                           width="32" height="32" />
+                      <em>Reading list</em>
+                </a>
+            </header>
+
+           <!-- The main content of this page. -->
+            <article class="content">
+                <section>
+                    <h3>Overview</h3>
+
+                    <p>
+                    C++ software for a program which generates and checks CRC (Cyclic Redundancy Check) codes.
+                    </p>
+
+                    <p>
+                    Features:
+                    </p>
+
+                    <ul>
+                        <li>Can work with any size CRC code up to 32 bits.</li>    
+                        <li>Well commented source code, easy to extend.</li>    
+                    </ul>
+
+                    <p>
+                    Drawbacks:
+                    </p>
+
+                    <ul>
+                        <li>Not optimized for speed yet --- I'm working a table lookup method.</li>
+                    </ul>
+
+                    <p>
+                    References:
+                    </p>
+                    <p>
+                        I have a <a href="crcTheory.html">mathematical CRC tutorial</a> 
+                    and some encoding and syndrome calculation examples:
+                        <a href="crcExamplePart1.pdf">Part 1</a>,
+                        <a href="crcExamplePart2.pdf">Part 2</a>,
+                        <a href="crcExamplePart3.pdf">Part 2</a>.
+                    </p>
+
+                    <p>
+                    <em>Ross Williams</em> has description of various 
+                    <a href="http://www.ross.net/crc/crcpaper.html">CRC implementations</a>.
+                    </p>
+
+                <h3>Download Source Code</h3>
+
+                    <p>
+                    <em>CRDemo Version 2.1</em> 
+                    <a href="Project/Build/CRCDemo.tar.gz" download="Project/Build/CRCDemo.tar.gz">
+                        <img src="../../../Images/compactDisk.png" alt="Compact disk icon for source code download." width="25" height="25" >
+                    source code and executables in *.tar.gz format
+                    </a>
+                    are distributed under the terms of the
+                    <a href="http://www.gnu.org/licenses/">GNU General Public License</a>.
+                    </p>
+
+                    <p>
+                    <i>testCRC.cpp</i> contains the main program.
+                    <i>crcCode.cpp</i> and <i>crcCode.h</i> contains the CRC code top level implementation, while
+                    <i>shiftRegister.cpp</i> and <i>shiftRegister.h</i> implement the feedback shift register.
+                    <i>View dataTypes.h</i> contains the data types for the 32-bit parity bits and syndrome bits.
+                    <td>makefile</td> is the makefile for macOS, Linux (Ubuntu) and Windows/Cygwin.
+                    <p>
+
+                    <h3>Install and Run</h3>
+
+                    <p>
+                    On Mac OS X, I use the 
+                    <a href="../../../ComputerScience/DevelopmentEnvironment/macLinuxComputerSetupForDevelopers.html#xcode">Xcode IDE</a>;
+                    on a Windows platforms, I use the 
+                    <a href="../../../ComputerScience/DevelopmentEnvironment/macLinuxComputerSetupForDevelopers.html#cygwincompiler">GNU Cygwin</a>
+                    toolset for command line compiling and debugging;
+                    and on Unix systems, including Mac OS X, I use the built-in gcc compiler and gdb debugger.
+                    For online C++ language tutorials, books and references, see
+                    <a href="../../../ComputerScience/DevelopmentEnvironment/macLinuxComputerSetupForDevelopers.html#cppnotes">links to C++ documentation</a>.
+                    </p>
+
+               </section>
+           </article>
+
+            <footer class="footnote">
+                <hr>
+                <!-- A copyright footnote to preserve my legal rights. -->
+                <p class="footnote">
+                    Copyright &copy; 1986-2026 by Sean Erik O'Connor.  
+                    All Rights Reserved.
+                    &nbsp;&nbsp;&nbsp;
+                    last updated 27 Feb 26.
+                </p>
+
+            </footer>
+        </div> <!-- wrapper -->
+    </body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en-US">  <!-- Set language of this page to USA English. -->
+
+<!-- ===================================================================
+|
+| NAME
+| 
+|     MechanicalAutocorrelatorBasedOnPseudoNoiseSequences.html
+|
+| DESCRIPTION
+|
+|     It is a hand-crafted HTML 5 W3C validated document.
+|
+| AUTHOR
+|
+|    Sean Erik O'Connor
+|
+=================================================================== -->
+
+    <head>
+        <!-- This page uses Unicode characters. -->
+        <meta charset="utf-8">
+
+        <!-- Set viewport to actual device width.  Any other settings makes the web page initially appear zoomed-in on mobile devices. -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- Titles appear in the web browser and the browser's bookmarks. -->
+        <title>Design of a Mechanical Analog Autocorrelator Based on PN Sequences</title>
+
+        <!-- Search engines will show this description below the title. -->
+        <meta name="description" 
+             content="A Mechanical Analog Autocorrelator Based on PN Sequences">
+
+       <meta name="author" content="Sean Erik O'Connor">
+
+       <!-- Configure and load MathJax -->
+       <script src="../../Scripts/load-mathjax.js" async></script>
+
+       <!-- Cascading style sheet for this document. -->
+       <link rel="StyleSheet" href="../../StyleSheet.css" type="text/css" /> 
+
+        <!-- Favicons are 32x32 or 16x16, 8 or 24 bit PNG Images which show up left of the web page title in a browser.  -->
+        <link rel="icon" type="image/png" href="../../Images/favicon.png" />
+    </head>
+
+    <body class="technicalReport">
+
+        <!-- This wraps the whole body in a CSS grid. -->
+        <div class="wrapper technicalReport">
+
+            <header class="title">
+                <h1>Design of a Mechanical Analog Autocorrelator to Demonstrate Properties of Pseudonoise (PN) Sequences</h1>
+                <hr>
+            </header>
+
+            <!-- A decorative border at the left side of the page. -->
+            <aside class=border>
+                  <img class="border"
+                       src="../../Images/sinXYPlot.png"
+                       alt="Sin( x y ) Image Border." />
+            </aside>
+            
+            <header class="navigation">
+                <a href="../../index.html">
+                    <img src="../../Images/home.png" alt="Home Page Button." width="32" height="32" >
+                     <em>Home</em>
+                 </a>
+
+                 <a href="../../Mathematics/mathematicalSoftware.html">
+                     <img src="../../Images/compactDisk.png" alt="Mathematical Software Button." width="32" height="32" >
+                      <em>Mathematical Software</em>
+                 </a>
+
+                 <a href="../../Art/Art.html">
+                     <img src="../../Images/sampleArtLowRes.png" alt="Art Button." width="32" height="32" >
+                      <em>Fine Arts</em>
+                 </a>
+
+                 <a href="../../WebPageDesign/webPageDesign.html">
+                     <img src="../../Images/WebPage.png" alt="Web Design Button." width="32" height="32" >
+                      <em>Web Page Design</em>
+                 </a>
+
+                 <a href="../../Electronics/Electronics.html">
+                     <img src="../../Images/sparkCoil.png" alt="Hobby Electronics Button." width="32" height="32" >
+                      <em>Hobby Electronics</em>
+                 </a>
+
+                 <a href="../../ReadingList/readingList.html">
+                      <img src="../../Images/terraApollo17NASALowRes.png"
+                           alt="Reading List Button."
+                           width="32" height="32" />
+                      <em>Reading list</em>
+                </a>
+            </header>
+
+            <!-- Table of Contents -->
+            <nav class="tableOfContents">
+                <ul>
+                    <li><a href="#Introduction">Introduction</a></li>
+                    <li><a href="#FiniteFields">Finite Fields</a></li>
+                    <li><a href="#PseudonoiseSequences">Pseudonoise Sequences</a></li>
+                    <li><a href="#DifferenceEquation">Difference Equation</a></li>
+                    <li><a href="#HardwareImplemenation">Hardware Implementation</a></li>
+                    <li><a href="#SoftwareImplemenation">Software Implementation</a></li>
+                    <li><a href="#CircularAutocorrelation">Circular Autocorrelation</a></li>
+                    <li><a href="#MechanicalAutocorrelator">Mechanical Autocorrelator</a></li>
+                    <li><a href="#References">References</a></li>
+                </ul>
+            </nav>
+
+           <!-- The main content of this page. -->
+            <article class="content">
+                <section>
+                    <h3 id="Introduction">Introduction</h3>
+
+                    <figure>
+                        <a href="mechanicalAutocorrelator2.jpg">
+                            <img src="mechanicalAutocorrelator2.jpg" 
+                                 alt="mechanical autocorrelator image." />
+                        </a>
+                        <figcaption>
+                        The mechanical autocorrelator.
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                    Pseudonoise sequences are bit streams used in communications engineering for spread
+                    spectrum communications, radio distance measurements, and analyzing concert
+                    hall acoustics during live performances.
+                    </p>
+
+                    <p>
+                    This is due to their sharply peaked autocorrelation properties.
+                    We'll show how their properties can be derived directly from Galois field arithmetic.
+                    We'll generalize to mod p arithmetic, leaving the binary PN sequences as a special case when p=2.
+                    </p>
+
+                    <p>
+                    We'll conclude by showing how to build a mechanical autocorrelator as a
+                    teaching tool which dramatically demonstrates their properties.
+                    This is a new and unique design for which there exists no prior art to the best
+                    of my knowledge.
+                    </p>
+
+                    <p>
+                    <em>Prerequisites:</em>
+                    Knowledge of 
+                    <a href="../../Mathematics/AbstractAlgebra/PrimitivePolynomials/theory.html#Review">
+                    Galois (finite) field theory</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3 id="FiniteFields">Finite Field Review</h3>
+
+                    <p>
+                    Notation: Let the unique Galois field with $p^n$ elements be denoted $GF( p^n )$
+                    </p>
+
+                    <p>
+                    Let a primitive monic polynomial which generates it be $f(x) = x^n + 
+                    f_{n-1}x^{n-1}+ \ldots + f_1 x + f_0$
+                    </p>
+
+                    <figure>
+                        <a href="mechanicalAutocorrelator3.jpg">
+                            <img src="mechanicalAutocorrelator3.jpg" 
+                                 alt="mechanical autocorrelator image." />
+                        </a>
+                        <figcaption>The mechanical autocorrelator.</figcaption>
+                    </figure>
+
+                    <p>
+                    The exponential and polynomial forms of the field elements are
+
+                    $$\alpha^{-\infty} = 0$$
+                    $$\alpha^0 = 1$$
+                    $$\alpha = x$$
+                    $$\ldots$$
+                    $$\alpha^k = x^k (mod \: f(x),p)$$
+                    $$\ldots$$
+                    $$\alpha^{p^n-2} = x^{p^n-2} (mod \: f(x),p)$$
+                    </p>
+
+                    <p class="fineprint">
+                    Example: The field with 16 elements, $GF( 2^4 )$ is 
+                    generated by the primitive polynomial, $f(x) = x^4 + x + 1$
+
+                    which has as elements, 
+
+                    $$\alpha^{-\infty} = 0$$
+                    $$\alpha^0 = 1$$
+                    $$\alpha^1 = x$$
+                    $$\ldots$$
+                    $$\alpha^{13} = x^3+x^2+1$$
+                    $$\alpha^{14}=x^3+1$$
+                    $$\alpha^{15}=1$$
+                    </p>
+                </section>
+
+                <section>
+
+                    <h3 id="PseudonoiseSequences">Pseudonoise Sequences</h3>
+
+                    <p>
+                    Definition.  The pseudonoise (PN) sequence of length $p^n-1$
+
+                    is the sequence $\left\{ b_k \right\}_{k=0}^{p^n-2}$ where $b_k = (-1)^{a_k}$
+
+                    and $a_k$ = constant coefficient of the polynomial 
+                    representation of field element $\alpha^k$
+
+                    When the Galois field elements are written out as a list of polynomial 
+                    coefficients, the PN sequence is the last column.
+                    </p>
+
+                    <p class="fineprint">
+                    Example: reading off the constant coefficient of the polynomials in
+                    our example field we get 
+                    $${1,0,0,0,1,0,0,1,1,0,1,0,1,1,1}$$
+                    which generates the length 15 sequence 
+                    $${-1,+1,+1,+1,-1,+1,+1,-1,-1,+1,-1,+1,-1,-1,-1}$$
+                    </p>
+                </section>
+
+                <section>
+                    <h3 id="DifferenceEquation">Difference Equation</h3>
+
+                    <p>
+                    We don't need to generate the field and do time consuming finite field 
+                    arithmetic to find a PN sequence, but can use a recursive method instead.
+                    </p>
+
+                    <p>
+                    Note that $f(x) \equiv 0 (mod \: f(x),p)$
+
+                    and so $x^k f(x) \equiv 0 (mod \: f(x),p) \text{ for } 0 \le k \le p^n-2$
+                    </p>
+
+                    <p>
+                    Expanding out we get
+
+                    $$x^{n+k} + f_{n-1} x^{n+k-1} + \ldots + f_1 x^{k+1} + 
+                    f_0 x^k \equiv 0 (mod \: f(x),p)$$
+
+                    Now applying the mod operation throughout, 
+
+                    $$\alpha^{n+k} + f_{n-1} \alpha^{n+k-1} + \ldots + f_1 \alpha^{k+1} + 
+                    f_0 \alpha^k \equiv 0$$
+
+                    Take the constant coefficient of each polynomial term,
+
+                    $$a_{n+k} + f_{n-1} a_{n+k-1} + \ldots + f_1 a_{k+1} + 
+                    f_0 a_k \equiv 0 (mod \: p)$$
+
+                    And rearrange to get the difference equation,
+
+                    $$a_{n+k} = -(f_{n-1} a_{n+k-1} + \ldots + f_1 a_{k+1} + f_0 a_k)(mod \: p)$$
+                    for
+                    $0 \le k \le p^n-2$
+                    </p>
+
+                    <figure>
+                        <a href="mechanicalAutocorrelator1.jpg">
+                            <img src="mechanicalAutocorrelator1.jpg" 
+                             alt="mechanical autocorrelator image." />
+                        </a>
+                        <figcaption>
+                            The mechanical autocorrelator.
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                    with initial conditions
+
+                    $$a_0 = ( \text{ const coeff of polynomial for } \alpha^0 ) = 1$$
+                    $$a_1 = ( \text{ const coeff of polynomial for } \alpha^1 ) = 1$$
+                    $$\ldots$$
+                    $$a_n = ( \text{ const coeff of polynomial for } \alpha^{n-1} ) = 1$$
+                    </p>
+
+                    <p>
+                    That is, the all zeros except for the first coefficient.
+                    </p>
+
+                    <p class="fineprint">
+                    Example:
+
+                    $$a_0 = 1, \: a_1 = a_2 = a_3 = 0$$
+
+                    are the initial conditions and the difference equation is
+
+                    $$a_{k+4} = -(a_{k+1} + a_k) = (a_{k+1} + a_k) (mod \: 2)$$
+
+                    which generates the same PN sequence as before (Note that we can omit 
+                    the -1 since -1 = 1 (mod 2)).
+
+                    $$a_4 = a_1 + a_0 = 1 (mod \: 2)$$
+                    $$a_5 = a_2 + a_1 = 0 (mod \: 2)$$
+
+                    We continue shifting until we come back to the initial state at $k = 2^4-1=15$.
+                    </p>
+                </section>
+
+                <section>
+                    <h3 id="HardwareImplemenation">Hardware Implementation</h3>
+
+                    <img class="centered" src="Images/shiftRegister.png" alt="shift register figure" />
+
+                    <table>
+                      <!-- Table header -->
+                      <caption>PN Sequence Shift Register Output</caption>
+                      <tr>
+                            <th><em>k</em></th>
+                            <th><em>a<sub>k+4</sub>(feedback)</em></th>
+                            <th><em>a<sub>k+3</sub></em></th>
+                            <th><em>a<sub>k+2</sub></em></th>
+                            <th><em>a<sub>k+1</sub></em></th>
+                            <th><em>a<sub>k</sub>(output)</em></th>
+                      </tr>
+
+                      <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+                      <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+                      <tr><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+                      <tr><td>3</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                      <tr><td>4</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+                      <tr><td>5</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                      <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+                      <tr><td>14</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+                      <tr><td>15</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1 (same as k=0)</td></tr>
+                    </table>
+                </section>
+
+                <section>
+                    <h3 id="SoftwareImplemenation">Software Implementation</h3>
+
+                    <p>
+                    In the C language, we can emulate the hardware bit operations with bit shifting
+                    and masking.  Here is sample C code which computes values of a binary PN sequence. 
+                    Source code <em>Version 1.0</em> is distributed under the terms of the
+                        <a href="http://www.gnu.org/licenses/">GNU General Public License</a>.
+                    You will need to download each of the files below.
+                    </p>
+
+                    <ul class="download">
+                        <li class="downloadName">pn.c</li>
+                        <li class="downloadDescription">Compute PN sequence.</li>
+                        <li class="downloadView"> 
+                            <a href="pn.c.html">
+                                <img src="../../Images/eye.png" alt="Eye icon for source code viewing." width="30" height="30" >View</a>
+                        </li>
+                        <li class="download"> 
+                            <a href="pn.c" download="pn.c">
+                                <img src="../../Images/compactDisk.png" alt="Compact disk icon for source code download." width="25" height="25" >Download</a>
+                        </li>
+                    </ul>
+
+                    <p>The program output is,</p>
+
+                    <code>
+                    pn 1 = 1, pn 2 = 0, pn 3 = 0, pn 4 = 0, pn 5 = 1, pn 6 = 0
+                    </code>
+
+                    <code>
+                    pn 7 = 0, pn 8 = 1, pn 9 = 1, pn 10 = 0, pn 11 = 1, pn 12 = 0
+                    </code>
+
+                    <code>
+                    pn 13 = 1, pn 14 = 1, pn 15 = 1
+                    </code>
+                </section>
+
+                <section>
+                    <h3 id="CircularAutocorrelation">Circular Autocorrelation</h3>
+
+                    <p>
+                    The circular autocorrelation of the PN sequence 
+                    $\left\{ b_k \right\}_{k=0}^{p^n-2}$
+
+                    is defined to be $c_j = \sum_{k=0}^{p^n-2} b_k b_{k+j} 
+                    \text{ for } 0 \le j \le p^n-1$
+
+                    where indices are taken modulo $p^n-1$
+
+                    We will show that in the binary case p=2, the autocorrelation has a 
+                    sharp peak at j=0 and is flat elsewhere.
+                    </p>
+
+                    <p class="fineprint">
+                    Example.
+
+                    Our sample sequence has autocorrelation,
+
+                    $$C_0 = 15, \: c_1 = \ldots = c_{14} = -1$$
+
+                    We get
+
+                    $$c_0 = \{-1,+1,+1,+1,-1,+1,+1,-1,-1,+1,-1,-1,-1 \} \ast $$
+                    $$\{ -1,+1,+1,+1,-1,+1,+1,-1,-1,+1,-1,+1,-1,-1 \} = 15$$
+
+                    &nbsp;
+
+                    $$c_1 = \{-1,+1,+1,+1,-1,+1,+1,-1,-1,+1,-1,+1,-1,-1,-1 \} \ast $$
+                    $$\{ +1,+1,+1,-1,+1,+1,+1,+1,-1,-1,+1,-1,+1,-1,-1,-1,-1 \} = -1$$
+
+                    $$\ldots$$
+
+                    The autocorrelation is very sharply peaked: 
+
+                    $$\{ 15, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 \}$$
+
+                    I tossed a penny 15 times to get a random sequence,
+
+                    $$\{ +1, -1, -1, -1, +1, +1, -1, +1, -1, -1, +1, -1, +1, +1, -1 \}$$
+
+                    and the autocorrelation was much less sharply peaked:
+
+                    $$\{ 15, -5, -1, +3, -9, +3, -1, +3, +3, -1, +3, -9, +3, -1, -5 \}$$
+                    </p>
+
+                    <img class="centered" src="Images/autocorrelationChart.png" 
+                    alt="Correlations compared chart" />
+
+                    <p>
+                    <em>Theorem.</em> The circular autocorrelation of the PN sequence,
+
+                    $$c_j = \sum_{k=0}^{p^n-2} b_k b_{k+j} \text{ for } 0 \le j \le p^n-1$$
+
+                    is
+
+                    $$
+                    c_j =
+                    \begin{cases}
+                      p^{n-1} \quad \quad \text{ any p } \quad \quad j = 0 \\
+                      p^n-1   \quad \text{ odd p } \quad \quad 1 \le j \le p^{n-1} \\
+                      0       \quad \quad \quad p = 2          \quad \quad 1 \le j \le p^{n-1} \\
+                    \end{cases}
+                    $$
+                    </p>
+
+                    <p>
+                    <em>Proof.</em>
+                    </p>
+
+                    <p>
+                    Case j=0:
+                    </p>
+
+                    <p>
+                    $c_0 = \sum_{k=0}^{p^n-2} b_k^2 = \sum_{k=0}^{p^n-2} 1 = p^n-1$
+                    </p>
+
+                    <p>
+                    Case $1 \le j \le p^n-1$
+                    </p>
+
+                    <p>
+                    $c_j = \sum_{k=0}^{p^n-2} b_k b_{k+j} = \sum_{k=0}^{p^n-2} (-1)^{a_k + a_{k+j}}$
+
+                    where indices are taken modulo $p^n-1$
+
+                    Now we digress to note that since $\alpha$ is a primitive element of the 
+                    field we can write 
+
+                    $1 + \alpha^j = \alpha^{Z(j)} \text{ for } -\infty \le j, Z(j) \le p^n-2$
+
+                    where $Z(j)$ is called the Zech's logarithm of $j$.
+
+                    $Z(j) \neq -\infty$ since the unique inverse of 1 is p-1, which will not happen.
+
+                    $$\alpha^k + \alpha^{k+j} = \alpha^k \alpha^{Z(j)} = \alpha^{k+Z(j)}$$
+
+                    rewriting into polynomial form, taking mod f(x) and p, and looking at the 
+                    constant term gives,
+
+                    $$a_k + a_{k+j} = a_{k+Z(j)}$$
+
+                    Then
+
+                    $$c_j = \sum_{k=0}^{p^n-2} (-1)^{a_{k+Z(j)}} =$$
+                    $$ \sum_{k=0}^{p^n-2} b_{k+Z(j)} = \sum_{k=0}^{p^n-2} b_k$$
+
+                    where the last step follows because the indices are merely shifted modulo 
+                    $p^n-1$
+
+                    Now consider the sum for even p and odd p cases.
+                    $\blacksquare$
+                    </p>
+
+                    <table>
+
+                     <caption>odd p case, e.g. p = 5, n = 3</caption>
+
+                      <tr>
+                        <th>Field Elements</th> 
+                        <th>b<sub>k</sub></th> 
+                        <th>Partial Sum</th>
+                      </tr>
+
+                      <tr><td>0              </td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>1              </td> <td>-1</td> <td>0</td></tr>
+                      <tr><td>2              </td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>3              </td> <td>-1</td> <td>0</td></tr>
+                      <tr><td>4              </td> <td> 1</td> <td>1</td></tr>
+
+                      <tr><td>x+0             </td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>x+1             </td> <td>-1</td> <td>0</td></tr>
+                      <tr><td>x+2             </td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>x+3             </td> <td>-1</td> <td>0</td></tr>
+                      <tr><td>x+4             </td> <td> 1</td> <td>1</td></tr>
+
+                      <tr><td>...</td> <td>...</td> <td>...</td></tr>
+
+                      <tr><td>3x<sup>2</sup>+0</td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>3x<sup>2</sup>+1</td> <td>-1</td> <td>0</td></tr>
+                      <tr><td>3x<sup>2</sup>+2</td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>3x<sup>2</sup>+3</td> <td>-1</td> <td>0</td></tr>
+                      <tr><td>3x<sup>2</sup>+4</td> <td> 1</td> <td>1</td></tr>
+                    </table>
+
+                    &nbsp;
+
+                    <table>
+                      <caption>even p case, e.g. p = 2, n = 4</caption>
+
+                      <tr>
+                        <th>Field Elements</th> 
+                        <th>b<sub>k</sub></th> 
+                        <th>Partial Sum</th>
+                      </tr>
+
+                      <tr><td>0              </td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>1              </td> <td>-1</td> <td>0</td></tr>
+                      <tr><td>x+0            </td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>x+1            </td> <td>-1</td> <td>0</td></tr>
+                      <tr><td>x<sup>2</sup>+0</td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>x<sup>2</sup>+1</td> <td>-1</td> <td>0</td></tr>
+                      <tr><td>...</td> <td>...</td> <td>...</td></tr>
+                      <tr><td>x<sup>3</sup>+x<sup>2</sup>+x+0</td> <td> 1</td> <td>1</td></tr>
+                      <tr><td>x<sup>3</sup>+x<sup>2</sup>+x+1</td> <td>-1</td> <td>0</td></tr>
+
+                    </table>
+
+                    <p>
+                    Now each group of odd p constant coefficients has an extra unpaired 1.
+                    Number of groups = (total number of field elements) / p = $\frac{p^n}{p} = 
+                    p^{n-1}$
+                    </p>
+                </section>
+
+                <section>
+                    <h3 id="MechanicalAutocorrelator">Mechanical Autocorrelator</h3>
+
+                    <p>
+                    To illustrate the autocorrelation properties of the PN sequence, I've designed
+                    a mechanical autocorrelator.
+                    </p>
+
+                    <p>
+                    The device is made of two plastic disks which rotate on a common axis.
+                    Each disk has $2^m-1$ magnets equally spaced along its rim.
+                    A ratchet and pawl mechanism contrains the magnets to hold positions in
+                    which they line up facing each other when the disks are rotated.
+                    When rotated, the disks attract each other in all positions (autocorrelation 
+                    minima) except one --- in that position (autocorrelation maximum),
+                    they repel very strongly.
+                    </p>
+
+                    <p>
+                    The figure shows a mechanical autocorrelator based on the binary PN sequence
+                    of our examples of length 15.
+                    </p>
+
+                    <img class="centered" src="Images/autocorrelation.png" alt="autocorrelation figure" />
+
+                    <p>
+                    Let's demonstrate the connection between the autocorrelation formula just
+                    proved and our analog computer.
+                    </p>
+
+                    <p>
+                    <em>Theorem.</em> When similar magnets line up, the disks repel with a force of $2^m-1$ magnet pairs, 
+                    corresponding to the autocorrelation peak at j=0.
+                    In all other positions, the disks attract with the force of 1 magnet pair,
+                    corresponding to the autocorrelation minima of -1.
+                    </p>
+
+                    <p>
+                    <em>Proof.</em> We set up a direct correspondence between the equations and the 
+                    mechanism.  
+                    As Sherlock Holmes would say, "The parallel is exact".
+                    $\blacksquare$
+                    </p>
+
+                    <table>
+                      <!-- Table header -->
+                      <tr> 
+                          <td colspan="2">Correspondence</td>
+                      </tr>
+
+                      <tr>
+                          <td><em>PN Equation</em></td> <td><em>Mechanism</em></td>
+                      </tr>
+
+                      <tr>
+                          <td>b<sub>k</sub>=+1</td> <td>North pole of magnet facing up</td>
+                      </tr>
+
+                      <tr>
+                          <td>b<sub>k</sub>b<sub>k+j</sub>=+1</td> <td>Repulsion of magnets k and k+j</td>
+                      </tr>
+
+                      <tr>
+                          <td>b<sub>k</sub>b<sub>k+j</sub>=-1</td> <td>Attraction of magnets k and k+j</td>
+                      </tr>
+
+                      <tr>
+                          <td>c<sub>j</sub></td> <td>Sum of forces of all 2<sup>n</sup>-1 magnet pairs in offset position j</td>
+                      </tr>
+
+                    </table>
+                </section>
+
+                <section>
+                    <h3 id="References">References</h3>
+
+                        <ul>
+                            <li>
+                            M. R. Schoeder, 
+                            <a href="http://www.google.com/search?q=manfred+schroeder+number+theory+in+science+&start=0&ie=utf-8&oe=utf-8&client=firefox-a&rls=org.mozilla:en-US:official">
+                                NUMBER THEORY IN SCIENCE AND COMMUNICATION</a>, 
+                            2<sup>nd</sup> enlarged edition, Springer-Verlag, 1986.
+                            </li>
+                        </ul>
+               </section>
+            </article>
+
+            <footer class="footnote">
+                <hr>
+
+                <!-- A copyright to preserve my legal rights. -->
+                <p class="footnote">
+                    Copyright &copy; 1986-2026 by Sean Erik O'Connor.
+                    All Rights Reserved.
+                    &nbsp;&nbsp;&nbsp;
+                    last updated 27 Feb 26.
+                </p>
+            </footer>
+        </div> <!-- wrapper -->
+    </body>
+</html>

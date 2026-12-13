@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-US">  <!-- Set language of this page to USA English. -->
+
+<!-- ===================================================================
+|
+| NAME
+| 
+|     overview.html
+|
+| DESCRIPTION
+|
+|     This is the CRC theory page.
+|     It is a hand-crafted HTML 5 W3C validated document.
+|
+| AUTHOR
+|
+|    Sean Erik O'Connor
+|
+=================================================================== -->
+
+    <head>
+        <!-- This page uses Unicode characters. -->
+        <meta charset="utf-8">
+
+        <!-- Set viewport to actual device width.  Any other settings makes the web page initially appear zoomed-in on mobile devices. -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+ 
+        <title>Definition of CRC Codes.</title>
+ 
+        <meta name="description" content="Cyclic Redundancy Check (CRC) code theory and definition.">
+ 
+        <meta name="author" content="Sean Erik O'Connor">
+     
+        <meta name="copyright" content="Copyright (C) 1999-2026 by Sean Erik O'Connor.  All Rights Reserved.">   
+
+       <!-- Configure and load MathJax -->
+       <script src="../../../Scripts/load-mathjax.js" async></script>
+
+       <!-- Cascading style sheet for this document. -->
+       <link rel="StyleSheet" href="../../../StyleSheet.css" type="text/css" /> 
+
+        <!-- Favicons are 32x32 or 16x16, 8 or 24 bit PNG Images which show up left of the web page title in a browser.  -->
+        <link rel="icon" type="image/png" href="../../../Images/favicon.png" />
+    </head>
+
+    <body class="technicalReport">
+        <!-- This wraps the whole body in a CSS grid. -->
+        <div class="wrapper titlePage">
+
+            <header class="title">
+                    <h1>Deinition of CRC Codes</h1>
+                <hr>
+            </header>
+
+            <!-- A decorative border at the left side of the page. -->
+            <aside class=border>
+                  <img class="border" src="../../../Images/sinXYPlot.png" alt="Sin( x y ) Image Border." />
+            </aside>
+            
+            <header class="navigation">
+                <a href="../../../index.html">
+                    <img src="../../../Images/home.png" alt="Home Page Button." width="32" height="32" >
+                     <em>Home</em>
+                 </a>
+
+                 <a href="../../../Mathematics/mathematicalSoftware.html">
+                     <img src="../../../Images/compactDisk.png" alt="Mathematical Software Button." width="32" height="32" >
+                      <em>Mathematical Software</em>
+                 </a>
+
+                 <a href="../../../Art/Art.html">
+                     <img src="../../../Images/sampleArtLowRes.png" alt="Art Button." width="32" height="32" >
+                      <em>Fine Arts</em>
+                 </a>
+
+                 <a href="../../../WebPageDesign/webPageDesign.html">
+                     <img src="../../../Images/WebPage.png" alt="Web Design Button." width="32" height="32" >
+                      <em>Web Page Design</em>
+                 </a>
+
+                 <a href="../../../Electronics/Electronics.html">
+                     <img src="../../../Images/sparkCoil.png" alt="Hobby Electronics Button." width="32" height="32" >
+                      <em>Hobby Electronics</em>
+                 </a>
+
+                 <a href="../../../ReadingList/readingList.html">
+                      <img src="../../../Images/terraApollo17NASALowRes.png"
+                           alt="Reading List Button."
+                           width="32" height="32" />
+                      <em>Reading list</em>
+                </a>
+            </header>
+
+           <!-- The main content of this page. -->
+            <article class="content">
+                <section>
+                    <h3>Overview</h3>
+                    <p>
+                    CRC (Cyclic Redundancy Check) codes are extended Hamming codes.
+                    They are used to detect burst errors in communications systems of all kinds.
+
+                    Their generator polynomial is $g(x) = M_\alpha(x)(x+1)$ where $M_\alpha(x)$
+                    is a minimal polynomial of the primitive element $\alpha$
+
+                    of $GF(2^m)$.  In other words, a
+
+                    <a href="../../../Mathematics/AbstractAlgebra/PrimitivePolynomials/overview.html">
+                        primitive polynomial
+                    </a>
+
+                    of degree m modulo 2.  
+                    The parity check matrix is,
+
+                    $$
+                    M =
+                    \left( \begin{array} { ccccc }
+                    \alpha & \alpha^2 & \ldots & \alpha^{2^m-2} \\
+                    1 & 1 & \ldots & 1 \\
+                    \ldots & \ldots & \ldots & \dots \\
+                    \ldots & \ldots & \ldots & \dots \\
+                    \end{array} \right)
+                    $$
+                    </p>
+
+                    <p>
+                    which has at least 3 independent columns, giving a minimum distance of $d^* \ge 4$
+                    </p>
+
+                    <p>
+                    CRC codes are chosen so that $deg( g(x) ) = 12, 16, 24, 32, \ldots$
+
+                    so that both parity bits and generator polynomial coefficients fit into one computer word.
+                    Encoding and decoding easy and fast in hardware linear feedback shift registers, since we can add modulo 2 using XOR
+                    and multiply using AND while shifting bits circularly within a word.
+                    </p>
+
+                    <p>
+                    The code blocklength is $n = 2^m-1$ and the number of parity bits is $r = n - k$
+                    where $m = deg(M_\alpha(x)) = deg(g(x))-1$
+
+                    We can pick one of the $\frac{\phi(2^m-1)}{m}$
+                    primitive polynomials of degree $m$, subject to the conditions discussed below.
+                    </p>
+
+                    <p>
+                    </p>
+
+                    <p>
+                    &nbsp;
+                    </p>
+
+                    <table>
+                      <caption>Some properties of CRC-CCITT</caption>
+                      <tr>
+                          <th>Description</th>
+                          <th>CRC-CCITT, a standard 16 bit CRC code.</th>
+                      </tr>
+                      <tr>
+                          <td>Block Length</td>
+                          <td> $n = 2^{15}-1 = 32767$</td>
+                      </tr>
+                      <tr>
+                          <td>Message Length</td>
+                          <td> $1 \rightarrow n-16 = 32751$</td>
+                      </tr>
+                      <tr>
+                          <td>Number of Parity Bits</td>
+                          <td> $n-k = 16$</td>
+                     </tr>
+                     <tr>
+                          <td>Error Locator Field</td>
+                          <td> $GF(2^m) = GF(2^{15})$</td>
+                     </tr>
+                     <tr>
+                          <td>Error Correction Ability</td>
+                          <td> $t = 1$</td>
+                     </tr>
+                     <tr>
+                          <td>Minimum Distance</td>
+                          <td> $d^* = 4$</td>
+                     </tr>
+                     <tr>
+                          <td>Generator Polynomial</td>
+                          <td> $g(x) = x^{16} + x^{12} + x^5 + 1$</td>
+                     </tr>
+                     <tr>
+                          <td>Random Error Detection Ability</td>
+                          <td> $d^* -1 = 3$</td>
+                     </tr>
+                     <tr>
+                          <td>Probability of Undetected Error, burst length $b \le n-k = 16$</td>
+                          <td>$0$</td>
+                     </tr>
+                     <tr>
+                          <td>Probability of Undetected Error, burst length $b = n-k+1 = 17$</td>
+                          <td>$\frac{1}{2^{n-k-1}} = \frac{1}{32767}$</td>
+                     </tr>
+                     <tr>
+                         <td>Probability of Undetected Error, burst length $b > n-k+1=17$</td>
+                         <td> $\frac{1}{2^{n-k}} = \frac{1}{65536}$</td>
+                     </tr>
+                    </table>
+
+                   </section>
+           </article>
+
+            <footer class="footnote">
+                <hr>
+                <!-- A copyright footnote to preserve my legal rights. -->
+                <p class="footnote">
+                    Copyright &copy; 1986-2026 by Sean Erik O'Connor.  
+                    All Rights Reserved.
+                    &nbsp;&nbsp;&nbsp;
+                    last updated 27 Feb 26.
+                </p>
+
+            </footer>
+        </div> <!-- wrapper -->
+    </body>
+</html>

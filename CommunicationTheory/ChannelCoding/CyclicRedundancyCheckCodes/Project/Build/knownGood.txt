@@ -1,0 +1,33 @@
+
+ - A Program for generating and checking CRC codes.
+
+CRCDemo comes with ABSOLUTELY NO WARRANTY; for details see the
+GNU General Public License.  This is free software, and you are welcome
+to redistribute it under certain conditions; see the GNU General Public License
+for details.
+
+
+
+CRC-16 test:  x ^ 16 + x ^ 15 + x ^ 2 + 1
+
+Shifted syndrome of codeword       = 0 (should be zero)
+Parity bits                        = 35cf (should be 35cf)
+Shifted syndrome of noisy codeword = a5dc0000 (should be non-zero)
+
+
+CRC-32Q test: x^32+x^31+x^24+x^22+x^16+x^14+x^8+x^7+x^5+x^3+x+1
+Shifted syndrome of codeword       = 0 (should be zero)
+Parity bits                        = 3c371cf (should be 03c371cf)
+Shifted syndrome of noisy codeword = 9b1ba276 (should be non-zero)
+
+
+CRC-CCITT test using shift register preset to FFFFand parity bit inversion:  x ^ 16 + x ^ 12 + x ^ 5 + 1
+Shifted syndrome of codeword       = 0 (should be zero)
+Parity bits                        = 9c47 (should be 9c47)
+Shifted syndrome of noisy codeword = 3dd40000 (should be non-zero)
+
+
+CRC-DNP test using shift register preset to 0 and no parity bit inversionx^16 + x^13 + x^12 + x^11 + x^10 + x^8 + x^6 + x^5 + x^2 + 1
+Shifted syndrome of codeword       = 0 (should be zero)
+Parity bits                        = b1ae (should be b1ae)
+Shifted syndrome of noisy codeword = cdd50000 (should be non-zero)
