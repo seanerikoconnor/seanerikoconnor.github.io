@@ -16,70 +16,105 @@
 #
 #     python millerRabin.py n a 1
 #
+#  METHOD
+#  
+#       Miller-Rabin probabilistic primality test, described by 
+# 
+#           D. E. Knuth, THE ART OF COMPUTER PROGRAMMING, VOL. 2, 3rd ed.,
+#           Addison-Wesley, 1998, pg. 395.
+# 
+#           Errata for Volume 2: http://www-cs-faculty.stanford.edu/~knuth/taocp.html
+#  
+#       Let
+#                    k
+#           n - 1 = 2  q
+#  
+#       for odd q.  Now suppose n is prime and
+# 
+#             q
+#            x  mod n != 1
+#  
+#       Then the sequence of successive squarings,
+# 
+#                                             k-1            k
+#                 q          2q              2   q          2  q
+#          y = { x  mod n, x    mod n, ..., x      mod n,  x     mod n }
+#  
+#                                                          p-1
+#       must end with 1 by Fermat's little theorem, since a    = 1 (mod p) for prime p, and so that
+#  
+#                k
+#               2 q          n-1
+#              x    mod n = x    mod n = 1
+# 
+#       The element in the sequence just before the 1 first appears must be n-1.  Let this element be called y.
+# 
+#                k-1
+#               2    q
+#           y =     
+#  
+#        then
+#  
+#            2
+#           y = 1 (mod n)
+#       
+#       But in the field GF( n ), this polynomial equation
+#  
+#       has only two solutions, y = +1 or y = -1, i.e. y = n-1 mod n.  
+# 
+#       So if these conditions fail, n is definitely composite.  
+# 
+#       If the conditions succeed, we cannot tell for sure n is prime, but the probability the algorithm was 
+#       fooled in this case is bounded above by about 1/4 for any n.
+#  
 # EXAMPLES
 #
-#     python millerRabin.py 104729 47340 1
-#         Testing n = 104729 for primality using random integer x = 47340
-#         Remove powers of 2
-#         k = 1 n1 = 52364
-#         k = 2 n1 = 26182
-#         k = 3 n1 = 13091
-#         q = 3 k = 13091
-#         Generate and test the sequence x^(q^k) mod n. 
-#         j = 0 y = 87711
-#         j = 1 y = 36639
-#         j = 2 y = 104728
-#         Probably prime.  Found y = n-1 or j = 0 and y = 1  y = 104728 j = 2
+#     python3 millerRabin.py 104729 47340 1
 #
-#     python millerRabin.py 9999612 32423 1
-#         Testing n = 9999612 for primality using random integer x = 32423
-#         Remove powers of 2
-#         q = 0 k = 9999611
-#         Generate and test the sequence x^(q^k) mod n. 
-#         Definitely composite.  Fell off the end of the loop.
+#     Running Python Version 3.14.8
+#     Testing n = 104729 for primality using random integer x = 47340
+#     Remove powers of 2
+#     k = 1 nm1 = 52364
+#     k = 2 nm1 = 26182
+#     k = 3 nm1 = 13091
+#     k = 3 q = nm1 = 13091
+#     Generate and test the sequence x^(q^k) mod n. 
+#     j = 0 y = 87711
+#     j = 1 y = 36639
+#     j = 2 y = 104728
+#     Probably prime.  Found y = n-1 or j = 0 and y = 1  y = 104728 j = 2
+#     Probably prime
 #
-#     ./millerRabin.py 8398 1884460498967805432001612672369307101507474835976431925948333387748670120353629453261347843140212808\
-#                           570505767386771290423087216156597588216186445958479269565424431335013281 122 1
-#         Testing n = 188446049896780543200161267236930710150747483597643192594833338774867012035362945326134784314021280857050576\
-#                     7386771290423087216156597588216186445958479269565424431335013281 for primality using random integer x = 122
-#         Remove powers of 2
-#         k = 1 n1 = 942230249483902716000806336184653550753737417988215962974166693874335060176814726630673921570106404285252883693\
-#                     385645211543608078298794108093222979239634782712215667506640
-#         k = 2 n1 = 47111512474195135800040316809232677537686870899410798148708334693716753008840736331533696078505320214262644184\
-#                     6692822605771804039149397054046611489619817391356107833753320
-#         k = 3 n1 = 235557562370975679000201584046163387688434354497053990743541673468583765044203681657668480392526601071313220923\
-#                     346411302885902019574698527023305744809908695678053916876660
-#         k = 4 n1 = 1177787811854878395001007920230816938442171772485269953717708367342918825221018408288342401962633005356566104616\
-#                     73205651442951009787349263511652872404954347839026958438330
-#         k = 5 n1 = 5888939059274391975005039601154084692210858862426349768588541836714594126105092041441712009813165026782830523083\
-#                     6602825721475504893674631755826436202477173919513479219165
-#         q = 5 k = 5888939059274391975005039601154084692210858862426349768588541836714594126105092041441712009813165026782830523083\
-#                     6602825721475504893674631755826436202477173919513479219165
-#         Generate and test the sequence x^(q^k) mod n. 
-#         j = 0 y = 4562627375418921997495128389472904369506849162624397308228643567229422125069828207111411946939507039364910257582\
-#                     53679056110147196100972654986996407565104255499753038631160
-#         j = 1 y = 181921118629873824198891977536932720607952192628256115040458970624355555142399332847486840509884746125806162856\
-#                     2013490792783220259040379029588830209459993575609245826016160
-#         j = 2 y = 1675291436909496660109561278257723410018131370324303168442668644288721609236515790057247572821758832994480351123\
-#                     772012853725200818096891590375783891432523321208439264772913
-#         j = 3 y = 1884460498967805432001612672369307101507474835976431925948333387748670120353629453261347843140212808570505767386\
-#                     771290423087216156597588216186445958479269565424431335013280
-#         Probably prime.  Found y = n-1 or j = 0 and y = 1  y = 18844604989678054320016126723693071015074748359764319259483333877486\
-#                     70120353629453261347843140212808570505767386771290423087216156597588216186445958479269565424431335013280 j = 3
 #
+#     python3 millerRabin.py 9999613 32423 1  
+#
+#     Running Python Version 3.14.8
+#     Testing n = 9999613 for primality using random integer x = 32423
+#     Remove powers of 2
+#     k = 1 nm1 = 4999806
+#     k = 2 nm1 = 2499903
+#     k = 2 q = nm1 = 2499903
+#     Generate and test the sequence x^(q^k) mod n. 
+#     j = 0 y = 1114647
+#     j = 1 y = 6018585
+#     j = 2 y = 7300437
+#     Definitely composite.  Fell off the end of the loop.
+#     Definitely composite
+# 
 # AUTHOR
 #
 #     Sean E. O'Connor        3 Apr 2015  Version 1.0 released.
+#     Sean E. O'Connor       14 Dec 2026  Version 1.1 released.
 #
 # NOTES
 #
 #    Python interpreter:               https://www.python.org/
-#    Python tutorial and reference:    htttp://docs.python.org/lib/lib.html
+#    Python tutorial and reference:    http://docs.python.org/lib/lib.html
 #    Python regular expression howto:  https://docs.python.org/3.7/howto/regex.html
 #
 # LEGAL
 #
-#     millerRabin.py Version 1.0 - A Python program to do the Miller-Rabin test for primality.
+#     millerRabin.py Version 1.1 - A Python program to do the Miller-Rabin test for primality.
 #     Copyright (C) 2017-2026 by Sean Erik O'Connor.  All Rights Reserved.
 #
 #     This program is free software: you can redistribute it and/or modify
@@ -104,12 +139,12 @@ import sys
 
 def main():
 
-    print( "Running Python Version {0:d}.{1:d}.{2:d}".format( sys.version_info[ 0 ], sys.version_info[ 1 ], sys.version_info[ 2 ] ) )
+    print( f"Running Python Version {sys.version_info[ 0 ]}.{sys.version_info[ 1 ]}.{sys.version_info[ 2 ]}" )
 
     if len( sys.argv ) != 4:
         print( "Usage: python MillerRabin.py n x d" )
-        print( "    n   the number to be tested for primality" )
-        print( "    x   any random number" )
+        print( "    n   number to be tested for primality" )
+        print( "    x   random integer in 1 < x < n-1" )
         print( "    d   nonzero turns on debug prints" )
         sys.exit()
     else:
@@ -121,58 +156,112 @@ def main():
             debug = True
 
         if debug:
-            print( "Testing n = {0:d} for primality using random integer x = {1:d}".format( n, x ) )
+            print( f"Testing n = {n} for primality using random integer x = {x}" )
 
-        if MillerRabin( n, x, debug ):
-            print( "Probably prime" )
-        else:
-            print( "Definitely composite" )
+        try:
+            if MillerRabin( n, x, debug ):
+                print( "Probably prime" )
+            else:
+                print( "Definitely composite" )
+        except ValueError as e:
+            print( f"ERROR: {e}" )
+            sys.exit( 1 )
 
         sys.exit( 0 )
 
 def MillerRabin( n, x, debug ):
-    n1 = n - 1
+    # Check bounds on n.
+    if n <= 0:
+        raise ValueError( f"input out of range, must have n = {n} > 0" )
 
-    # Remove powers of 2. 
+    # n = 1 is neither prime nor composite.
+    if n == 1:
+        raise ValueError( f"n = {n} is neither prime nor composite." )
+
+    # But 2 is prime.
+    if n == 2:
+        return True
+
+    # And so is 3.   3 would fail the range check for x below if we pass it on.  Thanks to Google Gemini for finding this bug.
+    if n == 3:
+        return True
+
+    # Check is n is even.
+    if n % 2 == 0:
+        if debug:
+            print( f"n = {n} is even" )
+        return False
+
+    # Now n > 1 is an odd integer.
+
+    # Check the range of x is in (1, n-1)
+    # Since q is odd, x = n-1 would cause failure of the Miller-Rabin test as follows:
+    #   q             q             q
+    #  x  mod n = (-1)  mod n = (-1) mod n = (-1) mod n = n-1
+    # Thus any composite n would trigger the probably prime test erroneously when checking y = n-1
+    # Thanks to Google Gemini for pointing out this error in Knuth which says 1 < x < n instead of 1 < x < n-1.
+    if not ( (1 < x) and (x < n-1) ):
+        raise ValueError( f"input out of range, x = {x} must be in 1 < {x} < {n-1}" )
+
+    #                                                     k
+    # Factor out powers of 2 to find odd q where n - 1 = 2  q and q is odd.
+    nm1 = n - 1
     k = 0
-    even = True 
 
     if debug:
         print( "Remove powers of 2" )
 
-    while n1 % 2 == 0:
-        n1 //= 2
+    while nm1 % 2 == 0:
+        nm1 //= 2
         k += 1
         if debug:
-            print( "k = {0:d} n1 = {1:d}".format( k, n1 ))
+            print( f"k = {k} nm1 = {nm1}" )
 
-    q = n1
+    q = nm1
 
+    # Now
+    #              k
+    # q = (n-1) / 2 
+    #
     if debug:
-        print( "q = {0:d} k = {1:d}".format( k, n1 ) )
+        print( f"k = {k} q = nm1 = {q}" )
 
+    #       q
+    #  y = x  (mod n)
     y = pow( x, q, n )
 
     if debug:
-        if debug:
-            print( "Generate and test the sequence x^(q^k) mod n. " ) ;
+        print( "Generate and test the sequence x^(q^k) mod n" )
 
-    for j in range (0,k):
+    for j in range (0,k+1):
+        # Now
+        #       j
+        #      2 q
+        # y = x    mod n
         if debug:
-            print( "j = {0:d} y = {1:d}".format( j, y ))
+            print( f"j = {j} y = {y}" )
 
-        if (j == 0 and y == 1) or y == n-1:
+        # If j = 0 and y = 1 already, terminate as probably prime.
+        if (j == 0 and y == 1):
             if debug:
-                print( "Probably prime.  Found y = n-1 or j = 0 and y = 1  y = {0:d} j = {1:d}".format( y, j ) )
+                print( "Probably prime.  Found y = 1 when j = 0" )
             return True
-
+        #          j
+        #         2 q
+        # If y = x    mod n = n-1, terminate as probably prime.  The next item in sequence will be 1 for sure.
+        if y == n-1:
+            if debug:
+                print( f"Probably prime.  Found y = n-1 y = {y} when j = {j}" )
+            return True
+        # Test if j > 0 and y = 1.  We never found y = n-1 term or else we'd have exited out in the previous step.  Terminate as not prime.
         if j > 0 and y == 1:
             if debug:
-                print( "Definitely composite.  Found j > 0 and y = 1" )
+                print( "Definitely composite.  Found y = 1 when j > 0" )
             return False
 
         y = pow( y, 2, n )
 
+    # If we got here j = k and the sequence had no 1 or n-1 terms so n is composite.
     if debug:
         print( "Definitely composite.  Fell off the end of the loop." )
     return False

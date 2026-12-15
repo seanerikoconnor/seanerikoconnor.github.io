@@ -138,170 +138,259 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="linenos"> 16</span><span class="c1">#</span>
 <span class="linenos"> 17</span><span class="c1">#     python millerRabin.py n a 1</span>
 <span class="linenos"> 18</span><span class="c1">#</span>
-<span class="linenos"> 19</span><span class="c1"># EXAMPLES</span>
-<span class="linenos"> 20</span><span class="c1">#</span>
-<span class="linenos"> 21</span><span class="c1">#     python millerRabin.py 104729 47340 1</span>
-<span class="linenos"> 22</span><span class="c1">#         Testing n = 104729 for primality using random integer x = 47340</span>
-<span class="linenos"> 23</span><span class="c1">#         Remove powers of 2</span>
-<span class="linenos"> 24</span><span class="c1">#         k = 1 n1 = 52364</span>
-<span class="linenos"> 25</span><span class="c1">#         k = 2 n1 = 26182</span>
-<span class="linenos"> 26</span><span class="c1">#         k = 3 n1 = 13091</span>
-<span class="linenos"> 27</span><span class="c1">#         q = 3 k = 13091</span>
-<span class="linenos"> 28</span><span class="c1">#         Generate and test the sequence x^(q^k) mod n. </span>
-<span class="linenos"> 29</span><span class="c1">#         j = 0 y = 87711</span>
-<span class="linenos"> 30</span><span class="c1">#         j = 1 y = 36639</span>
-<span class="linenos"> 31</span><span class="c1">#         j = 2 y = 104728</span>
-<span class="linenos"> 32</span><span class="c1">#         Probably prime.  Found y = n-1 or j = 0 and y = 1  y = 104728 j = 2</span>
-<span class="linenos"> 33</span><span class="c1">#</span>
-<span class="linenos"> 34</span><span class="c1">#     python millerRabin.py 9999612 32423 1</span>
-<span class="linenos"> 35</span><span class="c1">#         Testing n = 9999612 for primality using random integer x = 32423</span>
-<span class="linenos"> 36</span><span class="c1">#         Remove powers of 2</span>
-<span class="linenos"> 37</span><span class="c1">#         q = 0 k = 9999611</span>
-<span class="linenos"> 38</span><span class="c1">#         Generate and test the sequence x^(q^k) mod n. </span>
-<span class="linenos"> 39</span><span class="c1">#         Definitely composite.  Fell off the end of the loop.</span>
-<span class="linenos"> 40</span><span class="c1">#</span>
-<span class="linenos"> 41</span><span class="c1">#     ./millerRabin.py 8398 1884460498967805432001612672369307101507474835976431925948333387748670120353629453261347843140212808\</span>
-<span class="linenos"> 42</span><span class="c1">#                           570505767386771290423087216156597588216186445958479269565424431335013281 122 1</span>
-<span class="linenos"> 43</span><span class="c1">#         Testing n = 188446049896780543200161267236930710150747483597643192594833338774867012035362945326134784314021280857050576\</span>
-<span class="linenos"> 44</span><span class="c1">#                     7386771290423087216156597588216186445958479269565424431335013281 for primality using random integer x = 122</span>
-<span class="linenos"> 45</span><span class="c1">#         Remove powers of 2</span>
-<span class="linenos"> 46</span><span class="c1">#         k = 1 n1 = 942230249483902716000806336184653550753737417988215962974166693874335060176814726630673921570106404285252883693\</span>
-<span class="linenos"> 47</span><span class="c1">#                     385645211543608078298794108093222979239634782712215667506640</span>
-<span class="linenos"> 48</span><span class="c1">#         k = 2 n1 = 47111512474195135800040316809232677537686870899410798148708334693716753008840736331533696078505320214262644184\</span>
-<span class="linenos"> 49</span><span class="c1">#                     6692822605771804039149397054046611489619817391356107833753320</span>
-<span class="linenos"> 50</span><span class="c1">#         k = 3 n1 = 235557562370975679000201584046163387688434354497053990743541673468583765044203681657668480392526601071313220923\</span>
-<span class="linenos"> 51</span><span class="c1">#                     346411302885902019574698527023305744809908695678053916876660</span>
-<span class="linenos"> 52</span><span class="c1">#         k = 4 n1 = 1177787811854878395001007920230816938442171772485269953717708367342918825221018408288342401962633005356566104616\</span>
-<span class="linenos"> 53</span><span class="c1">#                     73205651442951009787349263511652872404954347839026958438330</span>
-<span class="linenos"> 54</span><span class="c1">#         k = 5 n1 = 5888939059274391975005039601154084692210858862426349768588541836714594126105092041441712009813165026782830523083\</span>
-<span class="linenos"> 55</span><span class="c1">#                     6602825721475504893674631755826436202477173919513479219165</span>
-<span class="linenos"> 56</span><span class="c1">#         q = 5 k = 5888939059274391975005039601154084692210858862426349768588541836714594126105092041441712009813165026782830523083\</span>
-<span class="linenos"> 57</span><span class="c1">#                     6602825721475504893674631755826436202477173919513479219165</span>
-<span class="linenos"> 58</span><span class="c1">#         Generate and test the sequence x^(q^k) mod n. </span>
-<span class="linenos"> 59</span><span class="c1">#         j = 0 y = 4562627375418921997495128389472904369506849162624397308228643567229422125069828207111411946939507039364910257582\</span>
-<span class="linenos"> 60</span><span class="c1">#                     53679056110147196100972654986996407565104255499753038631160</span>
-<span class="linenos"> 61</span><span class="c1">#         j = 1 y = 181921118629873824198891977536932720607952192628256115040458970624355555142399332847486840509884746125806162856\</span>
-<span class="linenos"> 62</span><span class="c1">#                     2013490792783220259040379029588830209459993575609245826016160</span>
-<span class="linenos"> 63</span><span class="c1">#         j = 2 y = 1675291436909496660109561278257723410018131370324303168442668644288721609236515790057247572821758832994480351123\</span>
-<span class="linenos"> 64</span><span class="c1">#                     772012853725200818096891590375783891432523321208439264772913</span>
-<span class="linenos"> 65</span><span class="c1">#         j = 3 y = 1884460498967805432001612672369307101507474835976431925948333387748670120353629453261347843140212808570505767386\</span>
-<span class="linenos"> 66</span><span class="c1">#                     771290423087216156597588216186445958479269565424431335013280</span>
-<span class="linenos"> 67</span><span class="c1">#         Probably prime.  Found y = n-1 or j = 0 and y = 1  y = 18844604989678054320016126723693071015074748359764319259483333877486\</span>
-<span class="linenos"> 68</span><span class="c1">#                     70120353629453261347843140212808570505767386771290423087216156597588216186445958479269565424431335013280 j = 3</span>
-<span class="linenos"> 69</span><span class="c1">#</span>
-<span class="linenos"> 70</span><span class="c1"># AUTHOR</span>
+<span class="linenos"> 19</span><span class="c1">#  METHOD</span>
+<span class="linenos"> 20</span><span class="c1">#  </span>
+<span class="linenos"> 21</span><span class="c1">#       Miller-Rabin probabilistic primality test, described by </span>
+<span class="linenos"> 22</span><span class="c1"># </span>
+<span class="linenos"> 23</span><span class="c1">#           D. E. Knuth, THE ART OF COMPUTER PROGRAMMING, VOL. 2, 3rd ed.,</span>
+<span class="linenos"> 24</span><span class="c1">#           Addison-Wesley, 1998, pg. 395.</span>
+<span class="linenos"> 25</span><span class="c1"># </span>
+<span class="linenos"> 26</span><span class="c1">#           Errata for Volume 2: http://www-cs-faculty.stanford.edu/~knuth/taocp.html</span>
+<span class="linenos"> 27</span><span class="c1">#  </span>
+<span class="linenos"> 28</span><span class="c1">#       Let</span>
+<span class="linenos"> 29</span><span class="c1">#                    k</span>
+<span class="linenos"> 30</span><span class="c1">#           n - 1 = 2  q</span>
+<span class="linenos"> 31</span><span class="c1">#  </span>
+<span class="linenos"> 32</span><span class="c1">#       for odd q.  Now suppose n is prime and</span>
+<span class="linenos"> 33</span><span class="c1"># </span>
+<span class="linenos"> 34</span><span class="c1">#             q</span>
+<span class="linenos"> 35</span><span class="c1">#            x  mod n != 1</span>
+<span class="linenos"> 36</span><span class="c1">#  </span>
+<span class="linenos"> 37</span><span class="c1">#       Then the sequence of successive squarings,</span>
+<span class="linenos"> 38</span><span class="c1"># </span>
+<span class="linenos"> 39</span><span class="c1">#                                             k-1            k</span>
+<span class="linenos"> 40</span><span class="c1">#                 q          2q              2   q          2  q</span>
+<span class="linenos"> 41</span><span class="c1">#          y = { x  mod n, x    mod n, ..., x      mod n,  x     mod n }</span>
+<span class="linenos"> 42</span><span class="c1">#  </span>
+<span class="linenos"> 43</span><span class="c1">#                                                          p-1</span>
+<span class="linenos"> 44</span><span class="c1">#       must end with 1 by Fermat&#39;s little theorem, since a    = 1 (mod p) for prime p, and so that</span>
+<span class="linenos"> 45</span><span class="c1">#  </span>
+<span class="linenos"> 46</span><span class="c1">#                k</span>
+<span class="linenos"> 47</span><span class="c1">#               2 q          n-1</span>
+<span class="linenos"> 48</span><span class="c1">#              x    mod n = x    mod n = 1</span>
+<span class="linenos"> 49</span><span class="c1"># </span>
+<span class="linenos"> 50</span><span class="c1">#       The element in the sequence just before the 1 first appears must be n-1.  Let this element be called y.</span>
+<span class="linenos"> 51</span><span class="c1"># </span>
+<span class="linenos"> 52</span><span class="c1">#                k-1</span>
+<span class="linenos"> 53</span><span class="c1">#               2    q</span>
+<span class="linenos"> 54</span><span class="c1">#           y =     </span>
+<span class="linenos"> 55</span><span class="c1">#  </span>
+<span class="linenos"> 56</span><span class="c1">#        then</span>
+<span class="linenos"> 57</span><span class="c1">#  </span>
+<span class="linenos"> 58</span><span class="c1">#            2</span>
+<span class="linenos"> 59</span><span class="c1">#           y = 1 (mod n)</span>
+<span class="linenos"> 60</span><span class="c1">#       </span>
+<span class="linenos"> 61</span><span class="c1">#       But in the field GF( n ), this polynomial equation</span>
+<span class="linenos"> 62</span><span class="c1">#  </span>
+<span class="linenos"> 63</span><span class="c1">#       has only two solutions, y = +1 or y = -1, i.e. y = n-1 mod n.  </span>
+<span class="linenos"> 64</span><span class="c1"># </span>
+<span class="linenos"> 65</span><span class="c1">#       So if these conditions fail, n is definitely composite.  </span>
+<span class="linenos"> 66</span><span class="c1"># </span>
+<span class="linenos"> 67</span><span class="c1">#       If the conditions succeed, we cannot tell for sure n is prime, but the probability the algorithm was </span>
+<span class="linenos"> 68</span><span class="c1">#       fooled in this case is bounded above by about 1/4 for any n.</span>
+<span class="linenos"> 69</span><span class="c1">#  </span>
+<span class="linenos"> 70</span><span class="c1"># EXAMPLES</span>
 <span class="linenos"> 71</span><span class="c1">#</span>
-<span class="linenos"> 72</span><span class="c1">#     Sean E. O&#39;Connor        3 Apr 2015  Version 1.0 released.</span>
+<span class="linenos"> 72</span><span class="c1">#     python3 millerRabin.py 104729 47340 1</span>
 <span class="linenos"> 73</span><span class="c1">#</span>
-<span class="linenos"> 74</span><span class="c1"># NOTES</span>
-<span class="linenos"> 75</span><span class="c1">#</span>
-<span class="linenos"> 76</span><span class="c1">#    Python interpreter:               https://www.python.org/</span>
-<span class="linenos"> 77</span><span class="c1">#    Python tutorial and reference:    htttp://docs.python.org/lib/lib.html</span>
-<span class="linenos"> 78</span><span class="c1">#    Python regular expression howto:  https://docs.python.org/3.7/howto/regex.html</span>
-<span class="linenos"> 79</span><span class="c1">#</span>
-<span class="linenos"> 80</span><span class="c1"># LEGAL</span>
-<span class="linenos"> 81</span><span class="c1">#</span>
-<span class="linenos"> 82</span><span class="c1">#     millerRabin.py Version 1.0 - A Python program to do the Miller-Rabin test for primality.</span>
-<span class="linenos"> 83</span><span class="c1">#     Copyright (C) 2017-2026 by Sean Erik O&#39;Connor.  All Rights Reserved.</span>
-<span class="linenos"> 84</span><span class="c1">#</span>
-<span class="linenos"> 85</span><span class="c1">#     This program is free software: you can redistribute it and/or modify</span>
-<span class="linenos"> 86</span><span class="c1">#     it under the terms of the GNU General Public License as published by</span>
-<span class="linenos"> 87</span><span class="c1">#     the Free Software Foundation, either version 3 of the License, or</span>
-<span class="linenos"> 88</span><span class="c1">#     (at your option) any later version.</span>
-<span class="linenos"> 89</span><span class="c1">#</span>
-<span class="linenos"> 90</span><span class="c1">#     This program is distributed in the hope that it will be useful,</span>
-<span class="linenos"> 91</span><span class="c1">#     but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<span class="linenos"> 92</span><span class="c1">#     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<span class="linenos"> 93</span><span class="c1">#     GNU General Public License for more details.</span>
-<span class="linenos"> 94</span><span class="c1">#</span>
-<span class="linenos"> 95</span><span class="c1">#     You should have received a copy of the GNU General Public License</span>
-<span class="linenos"> 96</span><span class="c1">#     along with this program.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<span class="linenos"> 97</span><span class="c1">#</span>
-<span class="linenos"> 98</span><span class="c1">#     The author&#39;s address is seanerikoconnor!AT!gmail!DOT!com</span>
-<span class="linenos"> 99</span><span class="c1">#     with !DOT! replaced by . and the !AT! replaced by @</span>
-<span class="linenos">100</span><span class="c1">#</span>
-<span class="linenos">101</span><span class="c1">#============================================================================</span>
-<span class="linenos">102</span>
-<span class="linenos">103</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-<span class="linenos">104</span>
-<span class="linenos">105</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-<span class="linenos">106</span>
-<span class="linenos">107</span>    <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Running Python Version </span><span class="si">{0:d}</span><span class="s2">.</span><span class="si">{1:d}</span><span class="s2">.</span><span class="si">{2:d}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[</span> <span class="mi">0</span> <span class="p">],</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[</span> <span class="mi">1</span> <span class="p">],</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[</span> <span class="mi">2</span> <span class="p">]</span> <span class="p">)</span> <span class="p">)</span>
-<span class="linenos">108</span>
-<span class="linenos">109</span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span> <span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
-<span class="linenos">110</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Usage: python MillerRabin.py n x d&quot;</span> <span class="p">)</span>
-<span class="linenos">111</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    n   the number to be tested for primality&quot;</span> <span class="p">)</span>
-<span class="linenos">112</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    x   any random number&quot;</span> <span class="p">)</span>
-<span class="linenos">113</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    d   nonzero turns on debug prints&quot;</span> <span class="p">)</span>
-<span class="linenos">114</span>        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span>
-<span class="linenos">115</span>    <span class="k">else</span><span class="p">:</span>
-<span class="linenos">116</span>        <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span> <span class="mi">1</span> <span class="p">]</span> <span class="p">)</span>
-<span class="linenos">117</span>        <span class="n">x</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span> <span class="mi">2</span> <span class="p">]</span> <span class="p">)</span>
-<span class="linenos">118</span>        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span> <span class="mi">3</span> <span class="p">]</span> <span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-<span class="linenos">119</span>            <span class="n">debug</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="linenos">120</span>        <span class="k">else</span><span class="p">:</span>
-<span class="linenos">121</span>            <span class="n">debug</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="linenos">122</span>
-<span class="linenos">123</span>        <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">124</span>            <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Testing n = </span><span class="si">{0:d}</span><span class="s2"> for primality using random integer x = </span><span class="si">{1:d}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span> <span class="n">n</span><span class="p">,</span> <span class="n">x</span> <span class="p">)</span> <span class="p">)</span>
-<span class="linenos">125</span>
-<span class="linenos">126</span>        <span class="k">if</span> <span class="n">MillerRabin</span><span class="p">(</span> <span class="n">n</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">debug</span> <span class="p">):</span>
-<span class="linenos">127</span>            <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Probably prime&quot;</span> <span class="p">)</span>
-<span class="linenos">128</span>        <span class="k">else</span><span class="p">:</span>
-<span class="linenos">129</span>            <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Definitely composite&quot;</span> <span class="p">)</span>
-<span class="linenos">130</span>
-<span class="linenos">131</span>        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span> <span class="mi">0</span> <span class="p">)</span>
-<span class="linenos">132</span>
-<span class="linenos">133</span><span class="k">def</span><span class="w"> </span><span class="nf">MillerRabin</span><span class="p">(</span> <span class="n">n</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">debug</span> <span class="p">):</span>
-<span class="linenos">134</span>    <span class="n">n1</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span>
-<span class="linenos">135</span>
-<span class="linenos">136</span>    <span class="c1"># Remove powers of 2. </span>
-<span class="linenos">137</span>    <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="linenos">138</span>    <span class="n">even</span> <span class="o">=</span> <span class="kc">True</span> 
+<span class="linenos"> 74</span><span class="c1">#     Running Python Version 3.14.8</span>
+<span class="linenos"> 75</span><span class="c1">#     Testing n = 104729 for primality using random integer x = 47340</span>
+<span class="linenos"> 76</span><span class="c1">#     Remove powers of 2</span>
+<span class="linenos"> 77</span><span class="c1">#     k = 1 nm1 = 52364</span>
+<span class="linenos"> 78</span><span class="c1">#     k = 2 nm1 = 26182</span>
+<span class="linenos"> 79</span><span class="c1">#     k = 3 nm1 = 13091</span>
+<span class="linenos"> 80</span><span class="c1">#     k = 3 q = nm1 = 13091</span>
+<span class="linenos"> 81</span><span class="c1">#     Generate and test the sequence x^(q^k) mod n. </span>
+<span class="linenos"> 82</span><span class="c1">#     j = 0 y = 87711</span>
+<span class="linenos"> 83</span><span class="c1">#     j = 1 y = 36639</span>
+<span class="linenos"> 84</span><span class="c1">#     j = 2 y = 104728</span>
+<span class="linenos"> 85</span><span class="c1">#     Probably prime.  Found y = n-1 or j = 0 and y = 1  y = 104728 j = 2</span>
+<span class="linenos"> 86</span><span class="c1">#     Probably prime</span>
+<span class="linenos"> 87</span><span class="c1">#</span>
+<span class="linenos"> 88</span><span class="c1">#</span>
+<span class="linenos"> 89</span><span class="c1">#     python3 millerRabin.py 9999613 32423 1  </span>
+<span class="linenos"> 90</span><span class="c1">#</span>
+<span class="linenos"> 91</span><span class="c1">#     Running Python Version 3.14.8</span>
+<span class="linenos"> 92</span><span class="c1">#     Testing n = 9999613 for primality using random integer x = 32423</span>
+<span class="linenos"> 93</span><span class="c1">#     Remove powers of 2</span>
+<span class="linenos"> 94</span><span class="c1">#     k = 1 nm1 = 4999806</span>
+<span class="linenos"> 95</span><span class="c1">#     k = 2 nm1 = 2499903</span>
+<span class="linenos"> 96</span><span class="c1">#     k = 2 q = nm1 = 2499903</span>
+<span class="linenos"> 97</span><span class="c1">#     Generate and test the sequence x^(q^k) mod n. </span>
+<span class="linenos"> 98</span><span class="c1">#     j = 0 y = 1114647</span>
+<span class="linenos"> 99</span><span class="c1">#     j = 1 y = 6018585</span>
+<span class="linenos">100</span><span class="c1">#     j = 2 y = 7300437</span>
+<span class="linenos">101</span><span class="c1">#     Definitely composite.  Fell off the end of the loop.</span>
+<span class="linenos">102</span><span class="c1">#     Definitely composite</span>
+<span class="linenos">103</span><span class="c1"># </span>
+<span class="linenos">104</span><span class="c1"># AUTHOR</span>
+<span class="linenos">105</span><span class="c1">#</span>
+<span class="linenos">106</span><span class="c1">#     Sean E. O&#39;Connor        3 Apr 2015  Version 1.0 released.</span>
+<span class="linenos">107</span><span class="c1">#     Sean E. O&#39;Connor       14 Dec 2026  Version 1.1 released.</span>
+<span class="linenos">108</span><span class="c1">#</span>
+<span class="linenos">109</span><span class="c1"># NOTES</span>
+<span class="linenos">110</span><span class="c1">#</span>
+<span class="linenos">111</span><span class="c1">#    Python interpreter:               https://www.python.org/</span>
+<span class="linenos">112</span><span class="c1">#    Python tutorial and reference:    http://docs.python.org/lib/lib.html</span>
+<span class="linenos">113</span><span class="c1">#    Python regular expression howto:  https://docs.python.org/3.7/howto/regex.html</span>
+<span class="linenos">114</span><span class="c1">#</span>
+<span class="linenos">115</span><span class="c1"># LEGAL</span>
+<span class="linenos">116</span><span class="c1">#</span>
+<span class="linenos">117</span><span class="c1">#     millerRabin.py Version 1.1 - A Python program to do the Miller-Rabin test for primality.</span>
+<span class="linenos">118</span><span class="c1">#     Copyright (C) 2017-2026 by Sean Erik O&#39;Connor.  All Rights Reserved.</span>
+<span class="linenos">119</span><span class="c1">#</span>
+<span class="linenos">120</span><span class="c1">#     This program is free software: you can redistribute it and/or modify</span>
+<span class="linenos">121</span><span class="c1">#     it under the terms of the GNU General Public License as published by</span>
+<span class="linenos">122</span><span class="c1">#     the Free Software Foundation, either version 3 of the License, or</span>
+<span class="linenos">123</span><span class="c1">#     (at your option) any later version.</span>
+<span class="linenos">124</span><span class="c1">#</span>
+<span class="linenos">125</span><span class="c1">#     This program is distributed in the hope that it will be useful,</span>
+<span class="linenos">126</span><span class="c1">#     but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="linenos">127</span><span class="c1">#     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="linenos">128</span><span class="c1">#     GNU General Public License for more details.</span>
+<span class="linenos">129</span><span class="c1">#</span>
+<span class="linenos">130</span><span class="c1">#     You should have received a copy of the GNU General Public License</span>
+<span class="linenos">131</span><span class="c1">#     along with this program.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="linenos">132</span><span class="c1">#</span>
+<span class="linenos">133</span><span class="c1">#     The author&#39;s address is seanerikoconnor!AT!gmail!DOT!com</span>
+<span class="linenos">134</span><span class="c1">#     with !DOT! replaced by . and the !AT! replaced by @</span>
+<span class="linenos">135</span><span class="c1">#</span>
+<span class="linenos">136</span><span class="c1">#============================================================================</span>
+<span class="linenos">137</span>
+<span class="linenos">138</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="linenos">139</span>
-<span class="linenos">140</span>    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">141</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Remove powers of 2&quot;</span> <span class="p">)</span>
-<span class="linenos">142</span>
-<span class="linenos">143</span>    <span class="k">while</span> <span class="n">n1</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-<span class="linenos">144</span>        <span class="n">n1</span> <span class="o">//=</span> <span class="mi">2</span>
-<span class="linenos">145</span>        <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="linenos">146</span>        <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">147</span>            <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;k = </span><span class="si">{0:d}</span><span class="s2"> n1 = </span><span class="si">{1:d}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span> <span class="n">k</span><span class="p">,</span> <span class="n">n1</span> <span class="p">))</span>
-<span class="linenos">148</span>
-<span class="linenos">149</span>    <span class="n">q</span> <span class="o">=</span> <span class="n">n1</span>
-<span class="linenos">150</span>
-<span class="linenos">151</span>    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">152</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;q = </span><span class="si">{0:d}</span><span class="s2"> k = </span><span class="si">{1:d}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span> <span class="n">k</span><span class="p">,</span> <span class="n">n1</span> <span class="p">)</span> <span class="p">)</span>
-<span class="linenos">153</span>
-<span class="linenos">154</span>    <span class="n">y</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span> <span class="n">x</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">n</span> <span class="p">)</span>
-<span class="linenos">155</span>
-<span class="linenos">156</span>    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">157</span>        <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">158</span>            <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Generate and test the sequence x^(q^k) mod n. &quot;</span> <span class="p">)</span> <span class="p">;</span>
-<span class="linenos">159</span>
-<span class="linenos">160</span>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">k</span><span class="p">):</span>
-<span class="linenos">161</span>        <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">162</span>            <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;j = </span><span class="si">{0:d}</span><span class="s2"> y = </span><span class="si">{1:d}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span> <span class="n">j</span><span class="p">,</span> <span class="n">y</span> <span class="p">))</span>
-<span class="linenos">163</span>
-<span class="linenos">164</span>        <span class="k">if</span> <span class="p">(</span><span class="n">j</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">y</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">y</span> <span class="o">==</span> <span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>
-<span class="linenos">165</span>            <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">166</span>                <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Probably prime.  Found y = n-1 or j = 0 and y = 1  y = </span><span class="si">{0:d}</span><span class="s2"> j = </span><span class="si">{1:d}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span> <span class="n">y</span><span class="p">,</span> <span class="n">j</span> <span class="p">)</span> <span class="p">)</span>
-<span class="linenos">167</span>            <span class="k">return</span> <span class="kc">True</span>
-<span class="linenos">168</span>
-<span class="linenos">169</span>        <span class="k">if</span> <span class="n">j</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">y</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-<span class="linenos">170</span>            <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">171</span>                <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Definitely composite.  Found j &gt; 0 and y = 1&quot;</span> <span class="p">)</span>
-<span class="linenos">172</span>            <span class="k">return</span> <span class="kc">False</span>
-<span class="linenos">173</span>
-<span class="linenos">174</span>        <span class="n">y</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span> <span class="n">y</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="p">)</span>
-<span class="linenos">175</span>
-<span class="linenos">176</span>    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-<span class="linenos">177</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Definitely composite.  Fell off the end of the loop.&quot;</span> <span class="p">)</span>
-<span class="linenos">178</span>    <span class="k">return</span> <span class="kc">False</span>
-<span class="linenos">179</span>
-<span class="linenos">180</span><span class="c1"># Call the main.</span>
-<span class="linenos">181</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
-<span class="linenos">182</span>    <span class="n">main</span><span class="p">()</span>
+<span class="linenos">140</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<span class="linenos">141</span>
+<span class="linenos">142</span>    <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;Running Python Version </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">]</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">]</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span> <span class="p">)</span>
+<span class="linenos">143</span>
+<span class="linenos">144</span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span> <span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+<span class="linenos">145</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Usage: python MillerRabin.py n x d&quot;</span> <span class="p">)</span>
+<span class="linenos">146</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    n   number to be tested for primality&quot;</span> <span class="p">)</span>
+<span class="linenos">147</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    x   random integer in 1 &lt; x &lt; n-1&quot;</span> <span class="p">)</span>
+<span class="linenos">148</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    d   nonzero turns on debug prints&quot;</span> <span class="p">)</span>
+<span class="linenos">149</span>        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span>
+<span class="linenos">150</span>    <span class="k">else</span><span class="p">:</span>
+<span class="linenos">151</span>        <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span> <span class="mi">1</span> <span class="p">]</span> <span class="p">)</span>
+<span class="linenos">152</span>        <span class="n">x</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span> <span class="mi">2</span> <span class="p">]</span> <span class="p">)</span>
+<span class="linenos">153</span>        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span> <span class="mi">3</span> <span class="p">]</span> <span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">154</span>            <span class="n">debug</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">155</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">156</span>            <span class="n">debug</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">157</span>
+<span class="linenos">158</span>        <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">159</span>            <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;Testing n = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> for primality using random integer x = </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">&quot;</span> <span class="p">)</span>
+<span class="linenos">160</span>
+<span class="linenos">161</span>        <span class="k">try</span><span class="p">:</span>
+<span class="linenos">162</span>            <span class="k">if</span> <span class="n">MillerRabin</span><span class="p">(</span> <span class="n">n</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">debug</span> <span class="p">):</span>
+<span class="linenos">163</span>                <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Probably prime&quot;</span> <span class="p">)</span>
+<span class="linenos">164</span>            <span class="k">else</span><span class="p">:</span>
+<span class="linenos">165</span>                <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Definitely composite&quot;</span> <span class="p">)</span>
+<span class="linenos">166</span>        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="linenos">167</span>            <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;ERROR: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span> <span class="p">)</span>
+<span class="linenos">168</span>            <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span> <span class="mi">1</span> <span class="p">)</span>
+<span class="linenos">169</span>
+<span class="linenos">170</span>        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span> <span class="mi">0</span> <span class="p">)</span>
+<span class="linenos">171</span>
+<span class="linenos">172</span><span class="k">def</span><span class="w"> </span><span class="nf">MillerRabin</span><span class="p">(</span> <span class="n">n</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">debug</span> <span class="p">):</span>
+<span class="linenos">173</span>    <span class="c1"># Check bounds on n.</span>
+<span class="linenos">174</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">175</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;input out of range, must have n = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> &gt; 0&quot;</span> <span class="p">)</span>
+<span class="linenos">176</span>
+<span class="linenos">177</span>    <span class="c1"># n = 1 is neither prime nor composite.</span>
+<span class="linenos">178</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">179</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;n = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> is neither prime nor composite.&quot;</span> <span class="p">)</span>
+<span class="linenos">180</span>
+<span class="linenos">181</span>    <span class="c1"># But 2 is prime.</span>
+<span class="linenos">182</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+<span class="linenos">183</span>        <span class="k">return</span> <span class="kc">True</span>
+<span class="linenos">184</span>
+<span class="linenos">185</span>    <span class="c1"># And so is 3.   3 would fail the range check for x below if we pass it on.  Thanks to Google Gemini for finding this bug.</span>
+<span class="linenos">186</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+<span class="linenos">187</span>        <span class="k">return</span> <span class="kc">True</span>
+<span class="linenos">188</span>
+<span class="linenos">189</span>    <span class="c1"># Check is n is even.</span>
+<span class="linenos">190</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">191</span>        <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">192</span>            <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;n = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> is even&quot;</span> <span class="p">)</span>
+<span class="linenos">193</span>        <span class="k">return</span> <span class="kc">False</span>
+<span class="linenos">194</span>
+<span class="linenos">195</span>    <span class="c1"># Now n &gt; 1 is an odd integer.</span>
+<span class="linenos">196</span>
+<span class="linenos">197</span>    <span class="c1"># Check the range of x is in (1, n-1)</span>
+<span class="linenos">198</span>    <span class="c1"># Since q is odd, x = n-1 would cause failure of the Miller-Rabin test as follows:</span>
+<span class="linenos">199</span>    <span class="c1">#   q             q             q</span>
+<span class="linenos">200</span>    <span class="c1">#  x  mod n = (-1)  mod n = (-1) mod n = (-1) mod n = n-1</span>
+<span class="linenos">201</span>    <span class="c1"># Thus any composite n would trigger the probably prime test erroneously when checking y = n-1</span>
+<span class="linenos">202</span>    <span class="c1"># Thanks to Google Gemini for pointing out this error in Knuth which says 1 &lt; x &lt; n instead of 1 &lt; x &lt; n-1.</span>
+<span class="linenos">203</span>    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="n">x</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="p">):</span>
+<span class="linenos">204</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;input out of range, x = </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> must be in 1 &lt; </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> &lt; </span><span class="si">{</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span> <span class="p">)</span>
+<span class="linenos">205</span>
+<span class="linenos">206</span>    <span class="c1">#                                                     k</span>
+<span class="linenos">207</span>    <span class="c1"># Factor out powers of 2 to find odd q where n - 1 = 2  q and q is odd.</span>
+<span class="linenos">208</span>    <span class="n">nm1</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="linenos">209</span>    <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">210</span>
+<span class="linenos">211</span>    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">212</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Remove powers of 2&quot;</span> <span class="p">)</span>
+<span class="linenos">213</span>
+<span class="linenos">214</span>    <span class="k">while</span> <span class="n">nm1</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">215</span>        <span class="n">nm1</span> <span class="o">//=</span> <span class="mi">2</span>
+<span class="linenos">216</span>        <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">217</span>        <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">218</span>            <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;k = </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> nm1 = </span><span class="si">{</span><span class="n">nm1</span><span class="si">}</span><span class="s2">&quot;</span> <span class="p">)</span>
+<span class="linenos">219</span>
+<span class="linenos">220</span>    <span class="n">q</span> <span class="o">=</span> <span class="n">nm1</span>
+<span class="linenos">221</span>
+<span class="linenos">222</span>    <span class="c1"># Now</span>
+<span class="linenos">223</span>    <span class="c1">#              k</span>
+<span class="linenos">224</span>    <span class="c1"># q = (n-1) / 2 </span>
+<span class="linenos">225</span>    <span class="c1">#</span>
+<span class="linenos">226</span>    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">227</span>        <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;k = </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> q = nm1 = </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s2">&quot;</span> <span class="p">)</span>
+<span class="linenos">228</span>
+<span class="linenos">229</span>    <span class="c1">#       q</span>
+<span class="linenos">230</span>    <span class="c1">#  y = x  (mod n)</span>
+<span class="linenos">231</span>    <span class="n">y</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span> <span class="n">x</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">n</span> <span class="p">)</span>
+<span class="linenos">232</span>
+<span class="linenos">233</span>    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">234</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Generate and test the sequence x^(q^k) mod n&quot;</span> <span class="p">)</span>
+<span class="linenos">235</span>
+<span class="linenos">236</span>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="linenos">237</span>        <span class="c1"># Now</span>
+<span class="linenos">238</span>        <span class="c1">#       j</span>
+<span class="linenos">239</span>        <span class="c1">#      2 q</span>
+<span class="linenos">240</span>        <span class="c1"># y = x    mod n</span>
+<span class="linenos">241</span>        <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">242</span>            <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;j = </span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2"> y = </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">&quot;</span> <span class="p">)</span>
+<span class="linenos">243</span>
+<span class="linenos">244</span>        <span class="c1"># If j = 0 and y = 1 already, terminate as probably prime.</span>
+<span class="linenos">245</span>        <span class="k">if</span> <span class="p">(</span><span class="n">j</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">y</span> <span class="o">==</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">246</span>            <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">247</span>                <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Probably prime.  Found y = 1 when j = 0&quot;</span> <span class="p">)</span>
+<span class="linenos">248</span>            <span class="k">return</span> <span class="kc">True</span>
+<span class="linenos">249</span>        <span class="c1">#          j</span>
+<span class="linenos">250</span>        <span class="c1">#         2 q</span>
+<span class="linenos">251</span>        <span class="c1"># If y = x    mod n = n-1, terminate as probably prime.  The next item in sequence will be 1 for sure.</span>
+<span class="linenos">252</span>        <span class="k">if</span> <span class="n">y</span> <span class="o">==</span> <span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+<span class="linenos">253</span>            <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">254</span>                <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s2">&quot;Probably prime.  Found y = n-1 y = </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2"> when j = </span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">&quot;</span> <span class="p">)</span>
+<span class="linenos">255</span>            <span class="k">return</span> <span class="kc">True</span>
+<span class="linenos">256</span>        <span class="c1"># Test if j &gt; 0 and y = 1.  We never found y = n-1 term or else we&#39;d have exited out in the previous step.  Terminate as not prime.</span>
+<span class="linenos">257</span>        <span class="k">if</span> <span class="n">j</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">y</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">258</span>            <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">259</span>                <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Definitely composite.  Found y = 1 when j &gt; 0&quot;</span> <span class="p">)</span>
+<span class="linenos">260</span>            <span class="k">return</span> <span class="kc">False</span>
+<span class="linenos">261</span>
+<span class="linenos">262</span>        <span class="n">y</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span> <span class="n">y</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="p">)</span>
+<span class="linenos">263</span>
+<span class="linenos">264</span>    <span class="c1"># If we got here j = k and the sequence had no 1 or n-1 terms so n is composite.</span>
+<span class="linenos">265</span>    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+<span class="linenos">266</span>        <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;Definitely composite.  Fell off the end of the loop.&quot;</span> <span class="p">)</span>
+<span class="linenos">267</span>    <span class="k">return</span> <span class="kc">False</span>
+<span class="linenos">268</span>
+<span class="linenos">269</span><span class="c1"># Call the main.</span>
+<span class="linenos">270</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="linenos">271</span>    <span class="n">main</span><span class="p">()</span>
 </pre></div>
 
             </article>
