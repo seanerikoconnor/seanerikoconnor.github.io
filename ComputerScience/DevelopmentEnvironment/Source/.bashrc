@@ -19,7 +19,7 @@
 #
 #  DATE
 #
-#      20 Jul 25
+#      12 Dec 26
 #
 #  AUTHOR
 #
@@ -95,7 +95,7 @@ function gitshow()
     printf "${redongreen}pulling:${resetcolor}\n\t"
     git pull
 
-    # Clean and recurse into directories.  Don't babble the status.
+    # Clean (destroy untracked files) and recurse into directories.  Don't babble the status.
     git clean -f -d --quiet
 
     # Collect garbage.  Don't babble the status.
@@ -115,6 +115,11 @@ function gitshow()
     printf "${redongreen}last commit${resetcolor}:\n\t"
     git log -1 --name-only
     printf "${redongreen}---${resetcolor}\n\n"
+
+    printf "${redongreen}untracked and ignored${resetcolor}:\n\t"
+    git status -uall --ignored
+    printf "${redongreen}---${resetcolor}\n\n"
+
     popds
 }
 
